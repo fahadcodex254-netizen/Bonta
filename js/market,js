@@ -1,4 +1,3 @@
-/* Live Market Data & Currency Strength */
 var MARKETS = [
   { sym: 'EURUSD', name: 'Euro / US Dollar', desc: 'Major FX', icon: 'EU', p: 1.0875, pip: 0.0001, dec: 5, spread: 0.8, tv: 'FX:EURUSD' },
   { sym: 'GBPUSD', name: 'British Pound / US Dollar', desc: 'Major FX', icon: 'GB', p: 1.2742, pip: 0.0001, dec: 5, spread: 0.9, tv: 'FX:GBPUSD' },
