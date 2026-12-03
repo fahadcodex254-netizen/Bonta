@@ -1,4 +1,3 @@
-/* Lot Size Calculator */
 function initCalculator() {
   var presets = document.querySelector('#riskPresets');
   var riskInput = document.querySelector('#calcRisk');
