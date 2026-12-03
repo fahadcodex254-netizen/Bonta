@@ -1,0 +1,181 @@
+/* UI Elements: Preloader, Reveal Animations, FAQ, Slider, Password Toggles */
+function initPreloader() {
+  var p = document.getElementById('preloader');
+  function hide() {
+    if (p) {
+      p.classList.add('hide');
+      setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 800);
+    }
+  }
+  window.addEventListener('load', function () { setTimeout(hide, 800); });
+  setTimeout(hide, 4200);
+}
+
+function initReveal() {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
+}
+
+function animateCount(el) {
+  var target = Number(el.dataset.count) || 0;
+  var suffix = el.dataset.suffix || '';
+  var start = performance.now();
+  var dur = 1400;
+  function step(now) {
+    var p = Math.min(1, (now - start) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    var val = Math.floor(eased * target);
+    el.textContent = val.toLocaleString() + (p === 1 ? suffix : '');
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function initActions() {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-action]');
+    if (!a) return;
+    e.preventDefault();
+    var act = a.dataset.action;
+    var msg = a.dataset.message || '';
+    if (act === 'whatsapp') {
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg || 'Hi Bonta FX!'), '_blank', 'noopener');
+    } else if (act === 'telegram') {
+      window.open(TG_LINK, '_blank', 'noopener');
+    } else if (act === 'email') {
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Bonta FX enquiry') + '&body=' + encodeURIComponent(msg);
+    }
+  });
+}
+
+function initFaq() {
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.parentElement;
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (i) {
+        i.classList.remove('open');
+        var a = i.querySelector('.faq-a');
+        if (a) a.style.maxHeight = null;
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        var ans = item.querySelector('.faq-a');
+        if (ans) ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+}
+
+function initSlider() {
+  var slides = document.querySelector('#slides');
+  var nav = document.querySelector('#sliderNav');
+  if (!slides || !nav) return;
+  var items = document.querySelectorAll('.slide', slides);
+  var idx = 0;
+  var timer = null;
+
+  items.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Slide ' + (i + 1));
+    b.addEventListener('click', function () { go(i); restart(); });
+    nav.appendChild(b);
+  });
+  var dots = document.querySelectorAll('.dot', nav);
+
+  function go(i) {
+    idx = (i + items.length) % items.length;
+    slides.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); });
+  }
+  function restart() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function () { go(idx + 1); }, 6000);
+  }
+  restart();
+}
+
+function initPasswordToggles() {
+  document.addEventListener('click', function (e) {
+    var toggle = e.target.closest('[data-pw-toggle]');
+    if (toggle) {
+      var wrap = toggle.closest('.password-wrapper') || toggle.parentElement;
+      var input = wrap ? wrap.querySelector('input') : null;
+      if (!input) return;
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.classList.toggle('showing', show);
+      toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      return;
+    }
+
+    var reveal = e.target.closest('[data-reveal-pw]');
+    if (reveal) {
+      var holder = reveal.parentElement;
+      var val = holder ? holder.querySelector('.pw-value') : null;
+      if (!val) return;
+      var visible = val.dataset.visible === 'true';
+      val.textContent = visible ? '••••••••' : val.dataset.real;
+      val.dataset.visible = visible ? 'false' : 'true';
+      reveal.classList.toggle('showing', !visible);
+      reveal.setAttribute('aria-label', visible ? 'Show password' : 'Hide password');
+    }
+  });
+}
+
+function initEsc() {
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var pages = document.querySelectorAll('.page-overlay.open');
+    if (pages.length) {
+      pages.forEach(closeOverlayEl);
+      return;
+    }
+    var admin = document.querySelector('#adminOverlay.open');
+    if (admin) { closeOverlayEl(admin); return; }
+    var menu = document.querySelector('#mobileMenu.open');
+    if (menu) {
+      menu.classList.remove('open');
+      var ov = document.querySelector('#overlay'); if (ov) ov.classList.remove('show');
+      var b = document.querySelector('#burger'); if (b) { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
+    }
+  });
+}
+
+function lockBody() { document.body.style.overflow = 'hidden'; }
+function unlockBody() {
+  var openPage = document.querySelector('.page-overlay.open');
+  var openAdmin = document.querySelector('#adminOverlay.open');
+  if (!openPage && !openAdmin) document.body.style.overflow = '';
+}
+function openOverlay(sel) {
+  var el = document.querySelector(sel);
+  if (!el) return;
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  lockBody();
+}
+function closeOverlayEl(el) {
+  if (!el) return;
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden', 'true');
+  unlockBody();
+}
