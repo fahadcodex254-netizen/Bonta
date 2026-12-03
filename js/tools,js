@@ -1,0 +1,39 @@
+/* Lot Size Calculator */
+function initCalculator() {
+  var presets = document.querySelector('#riskPresets');
+  var riskInput = document.querySelector('#calcRisk');
+  if (presets && riskInput) {
+    document.querySelectorAll('button', presets).forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('button', presets).forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        riskInput.value = b.dataset.risk;
+      });
+    });
+  }
+  var submit = document.querySelector('#calcSubmit');
+  if (submit) submit.addEventListener('click', calculateLot);
+
+  function calculateLot() {
+    var bal = Number(document.querySelector('#calcBalance').value) || 0;
+    var risk = Number(document.querySelector('#calcRisk').value) || 0;
+    var sl = Number(document.querySelector('#calcSL').value) || 0;
+    var pair = document.querySelector('#calcPair').value;
+
+    var riskAmount = bal * (risk / 100);
+    var price = state.bid[pair] || (MARKETS.filter(function (m) { return m.sym === pair; })[0] || {}).p || 1;
+    var pipValue = 10;
+    if (pair === 'USDJPY') pipValue = 1000 / price;
+    else if (pair === 'USDCAD') pipValue = 10 / price;
+    else if (pair === 'USDCHF') pipValue = 10 / price;
+    else if (pair === 'XAUUSD') pipValue = 10;
+
+    var lots = sl > 0 ? riskAmount / (sl * pipValue) : 0;
+
+    document.querySelector('#resultLots').textContent = lots.toFixed(2);
+    document.querySelector('#resultMini').textContent = (lots * 10).toFixed(1);
+    document.querySelector('#resultMicro').textContent = String(Math.round(lots * 100));
+    document.querySelector('#resultRisk').textContent = '$' + riskAmount.toFixed(2);
+    document.querySelector('#calcResult').classList.add('show');
+  }
+}
