@@ -1,0 +1,155 @@
+/* Live Market Data & Currency Strength */
+var MARKETS = [
+  { sym: 'EURUSD', name: 'Euro / US Dollar', desc: 'Major FX', icon: 'EU', p: 1.0875, pip: 0.0001, dec: 5, spread: 0.8, tv: 'FX:EURUSD' },
+  { sym: 'GBPUSD', name: 'British Pound / US Dollar', desc: 'Major FX', icon: 'GB', p: 1.2742, pip: 0.0001, dec: 5, spread: 0.9, tv: 'FX:GBPUSD' },
+  { sym: 'USDJPY', name: 'US Dollar / Japanese Yen', desc: 'Major FX', icon: 'JP', p: 156.42, pip: 0.01, dec: 3, spread: 1.1, tv: 'FX:USDJPY' },
+  { sym: 'AUDUSD', name: 'Australian Dollar / US Dollar', desc: 'Major FX', icon: 'AU', p: 0.6632, pip: 0.0001, dec: 5, spread: 1.0, tv: 'FX:AUDUSD' },
+  { sym: 'USDCAD', name: 'US Dollar / Canadian Dollar', desc: 'Major FX', icon: 'CA', p: 1.3654, pip: 0.0001, dec: 5, spread: 1.2, tv: 'FX:USDCAD' },
+  { sym: 'USDCHF', name: 'US Dollar / Swiss Franc', desc: 'Major FX', icon: 'CH', p: 0.8845, pip: 0.0001, dec: 5, spread: 1.3, tv: 'FX:USDCHF' },
+  { sym: 'NZDUSD', name: 'New Zealand Dollar / US Dollar', desc: 'Major FX', icon: 'NZ', p: 0.6122, pip: 0.0001, dec: 5, spread: 1.6, tv: 'FX:NZDUSD' },
+  { sym: 'XAUUSD', name: 'Gold / US Dollar', desc: 'Commodity', icon: 'AU', p: 2338.5, pip: 0.1, dec: 2, spread: 2.4, tv: 'OANDA:XAUUSD' },
+  { sym: 'BTCUSD', name: 'Bitcoin / US Dollar', desc: 'Crypto', icon: 'BTC', p: 67450, pip: 1, dec: 1, spread: 25, tv: 'BITSTAMP:BTCUSD' },
+  { sym: 'US30', name: 'Dow Jones 30', desc: 'Index', icon: 'DJ', p: 39120, pip: 1, dec: 1, spread: 2, tv: 'CAPITALCOM:US30' }
+];
+
+var state = { open: {}, bid: {}, hist: {}, el: {} };
+var changes = {};
+
+function fmtPrice(v, d) { return Number(v).toFixed(d); }
+
+function buildMarket() {
+  var body = document.querySelector('#marketBody');
+  if (!body) return;
+
+  MARKETS.forEach(function (m) {
+    state.open[m.sym] = m.p;
+    state.bid[m.sym] = m.p * (1 + (Math.random() - 0.5) * 0.0012);
+    var hist = [];
+    for (var i = 0; i < 30; i++) hist.push(m.p * (1 + (Math.random() - 0.5) * 0.003));
+    state.hist[m.sym] = hist;
+
+    var tr = document.createElement('tr');
+    tr.dataset.sym = m.sym;
+    tr.innerHTML =
+      '<td>' +
+        '<div class="sym-cell">' +
+          '<span class="sym-ico">' + m.icon + '</span>' +
+          '<div>' +
+            '<div class="sym-name">' + m.sym + ' <svg class="row-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>' +
+            '<div class="sym-desc">' + m.name + ' · ' + m.desc + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</td>' +
+      '<td class="price-cell" data-bid>—</td>' +
+      '<td class="price-cell" data-ask>—</td>' +
+      '<td class="change-cell flat" data-chg>—</td>' +
+      '<td class="spread-cell" data-spr>—</td>' +
+      '<td class="trend-cell"><canvas class="spark-canvas" width="220" height="68" data-spark></canvas></td>';
+
+    body.appendChild(tr);
+    state.el[m.sym] = {
+      bid: tr.querySelector('[data-bid]'),
+      ask: tr.querySelector('[data-ask]'),
+      chg: tr.querySelector('[data-chg]'),
+      spr: tr.querySelector('[data-spr]'),
+      cv: tr.querySelector('[data-spark]')
+    };
+  });
+
+  body.addEventListener('click', function (e) {
+    var tr = e.target.closest('tr[data-sym]');
+    if (!tr) return;
+    var m = MARKETS.filter(function (x) { return x.sym === tr.dataset.sym; })[0];
+    if (m) window.open('https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(m.tv), '_blank', 'noopener');
+  });
+}
+
+function updateMarket() {
+  MARKETS.forEach(function (m) {
+    var s = state.bid[m.sym];
+    var driftScale = m.pip >= 1 ? 3 : 8;
+    s = Math.max(m.pip, s + (Math.random() - 0.5) * m.pip * driftScale);
+    state.bid[m.sym] = s;
+    var hist = state.hist[m.sym];
+    hist.push(s);
+    if (hist.length > 30) hist.shift();
+
+    var ask = s + m.spread * m.pip;
+    var ch = ((s - state.open[m.sym]) / state.open[m.sym]) * 100;
+    changes[m.sym] = ch;
+
+    var el = state.el[m.sym];
+    if (!el) return;
+
+    if (el.bid.dataset.prev) {
+      var prev = Number(el.bid.dataset.prev);
+      if (s !== prev) {
+        el.bid.classList.remove('flash-up', 'flash-down');
+        void el.bid.offsetWidth;
+        el.bid.classList.add(s > prev ? 'flash-up' : 'flash-down');
+      }
+    }
+    el.bid.dataset.prev = String(s);
+
+    el.bid.textContent = fmtPrice(s, m.dec);
+    el.ask.textContent = fmtPrice(ask, m.dec);
+    el.spr.textContent = m.spread.toFixed(1) + ' pips';
+
+    var sign = ch >= 0 ? '+' : '';
+    el.chg.textContent = sign + ch.toFixed(2) + '%';
+    el.chg.className = 'change-cell ' + (Math.abs(ch) < 0.005 ? 'flat' : (ch > 0 ? 'up' : 'down'));
+
+    drawSpark(el.cv, hist, ch >= 0);
+  });
+
+  var lu = document.querySelector('#lastUpdate');
+  if (lu) lu.textContent = new Date().toLocaleTimeString();
+  updateStrength();
+}
+
+function updateStrength() {
+  var list = document.querySelector('#strengthList');
+  if (!list) return;
+
+  var pairs = {
+    EURUSD: ['EUR', 'USD'], GBPUSD: ['GBP', 'USD'], USDJPY: ['USD', 'JPY'],
+    AUDUSD: ['AUD', 'USD'], USDCAD: ['USD', 'CAD'], USDCHF: ['USD', 'CHF'], NZDUSD: ['NZD', 'USD']
+  };
+  var scores = {};
+  var counts = {};
+
+  Object.keys(pairs).forEach(function (sym) {
+    var ch = changes[sym] || 0;
+    var b = pairs[sym][0], q = pairs[sym][1];
+    scores[b] = (scores[b] || 0) + ch;
+    counts[b] = (counts[b] || 0) + 1;
+    scores[q] = (scores[q] || 0) - ch;
+    counts[q] = (counts[q] || 0) + 1;
+  });
+
+  var arr = Object.keys(scores).map(function (c) {
+    return { c: c, v: scores[c] / (counts[c] || 1) };
+  }).sort(function (a, b) { return b.v - a.v; });
+
+  var maxAbs = 0.0001;
+  arr.forEach(function (x) { maxAbs = Math.max(maxAbs, Math.abs(x.v)); });
+
+  list.innerHTML = arr.map(function (x) {
+    var up = x.v >= 0;
+    var width = Math.min(100, (Math.abs(x.v) / maxAbs) * 100);
+    return '<div class="strength-row">' +
+      '<div class="strength-flag">' + x.c + '</div>' +
+      '<div class="strength-info">' +
+        '<div class="strength-top">' +
+          '<span class="strength-code">' + x.c + '</span>' +
+          '<span class="strength-score" style="color:' + (up ? 'var(--green)' : 'var(--red)') + '">' +
+            (up ? '+' : '') + x.v.toFixed(2) +
+          '</span>' +
+        '</div>' +
+        '<div class="strength-bar-track">' +
+          '<div class="strength-bar-fill ' + (up ? 'up' : 'down') + '" style="width:' + width + '%"></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
