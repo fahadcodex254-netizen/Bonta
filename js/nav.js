@@ -1,4 +1,3 @@
-/* Navigation, Scroll Progress & Mobile Menu */
 function initNav() {
   var progress = document.querySelector('#progress');
   var nav = document.querySelector('#nav');
