@@ -1,4 +1,3 @@
-/* Theme Toggle & TradingView Ticker */
 function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   LS.set('theme', t);
