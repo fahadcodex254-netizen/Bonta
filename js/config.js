@@ -1,4 +1,3 @@
-/* Global Configuration & Helpers */
 const PFX = 'bontafx_';
 const WA_NUMBER = '254700000000';
 const TG_LINK = 'https://t.me/bontafx';
