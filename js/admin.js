@@ -1,4 +1,3 @@
-/* Admin Panel Logic */
 function applyContent() {
   var data = LS.get('content', {});
   document.querySelectorAll('[data-edit]').forEach(function (el) {
