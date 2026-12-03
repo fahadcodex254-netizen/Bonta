@@ -1,5 +1,5 @@
 /* ============================================================
-   BONTA FX — Combined Application Logic
+   BONTA FX — Combined Application Logic (Final & Fixed)
 ============================================================ */
 
 // 1. CONFIG & HELPERS
@@ -35,11 +35,12 @@ function setTheme(t) {
 function initTheme() {
   var saved = LS.get('theme', 'dark');
   document.documentElement.setAttribute('data-theme', saved);
-  document.querySelectorAll('#themeToggle,[data-theme-toggle]').forEach(function (b) {
-    b.addEventListener('click', function () {
+  var toggles = document.querySelectorAll('#themeToggle,[data-theme-toggle]');
+  for (var i = 0; i < toggles.length; i++) {
+    toggles[i].addEventListener('click', function () {
       setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
-  });
+  }
 }
 
 function renderTicker() {
@@ -75,10 +76,13 @@ function initNav() {
     if (nav) nav.classList.toggle('scrolled', y > 10);
     if (toTop) toTop.classList.toggle('show', y > 600);
     var cur = 'home';
-    sections.forEach(function (s) { if (y >= s.offsetTop - 140) cur = s.id; });
-    document.querySelectorAll('.nav-links a').forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
-    });
+    for (var i = 0; i < sections.length; i++) {
+      if (y >= sections[i].offsetTop - 140) cur = sections[i].id;
+    }
+    var links = document.querySelectorAll('.nav-links a');
+    for (var j = 0; j < links.length; j++) {
+      links[j].classList.toggle('active', links[j].getAttribute('href') === '#' + cur);
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -97,7 +101,8 @@ function initNav() {
       burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open));
     });
     overlay.addEventListener('click', closeMenu);
-    document.querySelectorAll('#mobileMenu a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+    var menuLinks = document.querySelectorAll('#mobileMenu a');
+    for (var k = 0; k < menuLinks.length; k++) { menuLinks[k].addEventListener('click', closeMenu); }
   }
 }
 
@@ -106,24 +111,28 @@ function initPreloader() {
   var p = document.getElementById('preloader');
   function hide() { if (p) { p.classList.add('hide'); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 800); } }
   window.addEventListener('load', function () { setTimeout(hide, 800); });
-  setTimeout(hide, 4200);
+  setTimeout(hide, 1500); 
 }
 
 function initReveal() {
   if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
-    document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+    var reveals = document.querySelectorAll('[data-reveal]');
+    for (var i = 0; i < reveals.length; i++) reveals[i].classList.add('in');
+    var counts = document.querySelectorAll('[data-count]');
+    for (var j = 0; j < counts.length; j++) counts[j].textContent = counts[j].dataset.count + (counts[j].dataset.suffix || '');
     return;
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  var reveals = document.querySelectorAll('[data-reveal]');
+  for (var i = 0; i < reveals.length; i++) io.observe(reveals[i]);
 
   var cio = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); } });
   }, { threshold: 0.4 });
-  document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
+  var counts = document.querySelectorAll('[data-count]');
+  for (var j = 0; j < counts.length; j++) cio.observe(counts[j]);
 }
 
 function animateCount(el) {
@@ -148,29 +157,40 @@ function initActions() {
 }
 
 function initFaq() {
-  document.querySelectorAll('.faq-q').forEach(function (q) {
-    q.addEventListener('click', function () {
-      var item = q.parentElement, wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(function (i) {
-        i.classList.remove('open'); var a = i.querySelector('.faq-a'); if (a) a.style.maxHeight = null;
-      });
+  var qs = document.querySelectorAll('.faq-q');
+  for (var i = 0; i < qs.length; i++) {
+    qs[i].addEventListener('click', function () {
+      var item = this.parentElement, wasOpen = item.classList.contains('open');
+      var allItems = document.querySelectorAll('.faq-item');
+      for (var j = 0; j < allItems.length; j++) {
+        allItems[j].classList.remove('open');
+        var a = allItems[j].querySelector('.faq-a');
+        if (a) a.style.maxHeight = null;
+      }
       if (!wasOpen) {
-        item.classList.add('open'); var ans = item.querySelector('.faq-a'); if (ans) ans.style.maxHeight = ans.scrollHeight + 'px';
+        item.classList.add('open'); var ans = item.querySelector('.faq-a');
+        if (ans) ans.style.maxHeight = ans.scrollHeight + 'px';
       }
     });
-  });
+  }
 }
 
 function initSlider() {
   var slides = document.querySelector('#slides'), nav = document.querySelector('#sliderNav');
   if (!slides || !nav) return;
-  var items = document.querySelectorAll('.slide', slides), idx = 0, timer = null;
-  items.forEach(function (_, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'dot' + (i === 0 ? ' active' : '');
-    b.addEventListener('click', function () { go(i); restart(); }); nav.appendChild(b);
-  });
-  var dots = document.querySelectorAll('.dot', nav);
-  function go(i) { idx = (i + items.length) % items.length; slides.style.transform = 'translateX(-' + (idx * 100) + '%)'; dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); }); }
+  var items = slides.querySelectorAll('.slide'); 
+  var idx = 0, timer = null;
+  for (var i = 0; i < items.length; i++) {
+    (function (i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.addEventListener('click', function () { go(i); restart(); }); nav.appendChild(b);
+    })(i);
+  }
+  var dots = nav.querySelectorAll('.dot'); 
+  function go(i) {
+    idx = (i + items.length) % items.length; slides.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('active', j === idx);
+  }
   function restart() { if (timer) clearInterval(timer); timer = setInterval(function () { go(idx + 1); }, 6000); }
   restart();
 }
@@ -200,7 +220,7 @@ function initEsc() {
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var pages = document.querySelectorAll('.page-overlay.open');
-    if (pages.length) { pages.forEach(closeOverlayEl); return; }
+    if (pages.length) { for (var i=0; i<pages.length; i++) closeOverlayEl(pages[i]); return; }
     var admin = document.querySelector('#adminOverlay.open');
     if (admin) { closeOverlayEl(admin); return; }
     var menu = document.querySelector('#mobileMenu.open');
@@ -248,15 +268,17 @@ function fmtPrice(v, d) { return Number(v).toFixed(d); }
 
 function buildMarket() {
   var body = document.querySelector('#marketBody'); if (!body) return;
-  MARKETS.forEach(function (m) {
-    state.open[m.sym] = m.p; state.bid[m.sym] = m.p * (1 + (Math.random() - 0.5) * 0.0012);
-    var hist = []; for (var i = 0; i < 30; i++) hist.push(m.p * (1 + (Math.random() - 0.5) * 0.003));
-    state.hist[m.sym] = hist;
-    var tr = document.createElement('tr'); tr.dataset.sym = m.sym;
-    tr.innerHTML = '<td><div class="sym-cell"><span class="sym-ico">' + m.icon + '</span><div><div class="sym-name">' + m.sym + ' <svg class="row-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="sym-desc">' + m.name + ' · ' + m.desc + '</div></div></div></td><td class="price-cell" data-bid>—</td><td class="price-cell" data-ask>—</td><td class="change-cell flat" data-chg>—</td><td class="spread-cell" data-spr>—</td><td class="trend-cell"><canvas class="spark-canvas" width="220" height="68" data-spark></canvas></td>';
-    body.appendChild(tr);
-    state.el[m.sym] = { bid: tr.querySelector('[data-bid]'), ask: tr.querySelector('[data-ask]'), chg: tr.querySelector('[data-chg]'), spr: tr.querySelector('[data-spr]'), cv: tr.querySelector('[data-spark]') };
-  });
+  for (var i = 0; i < MARKETS.length; i++) {
+    (function (m) {
+      state.open[m.sym] = m.p; state.bid[m.sym] = m.p * (1 + (Math.random() - 0.5) * 0.0012);
+      var hist = []; for (var k = 0; k < 30; k++) hist.push(m.p * (1 + (Math.random() - 0.5) * 0.003));
+      state.hist[m.sym] = hist;
+      var tr = document.createElement('tr'); tr.dataset.sym = m.sym;
+      tr.innerHTML = '<td><div class="sym-cell"><span class="sym-ico">' + m.icon + '</span><div><div class="sym-name">' + m.sym + ' <svg class="row-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="sym-desc">' + m.name + ' · ' + m.desc + '</div></div></div></td><td class="price-cell" data-bid>—</td><td class="price-cell" data-ask>—</td><td class="change-cell flat" data-chg>—</td><td class="spread-cell" data-spr>—</td><td class="trend-cell"><canvas class="spark-canvas" width="220" height="68" data-spark></canvas></td>';
+      body.appendChild(tr);
+      state.el[m.sym] = { bid: tr.querySelector('[data-bid]'), ask: tr.querySelector('[data-ask]'), chg: tr.querySelector('[data-chg]'), spr: tr.querySelector('[data-spr]'), cv: tr.querySelector('[data-spark]') };
+    })(MARKETS[i]);
+  }
   body.addEventListener('click', function (e) {
     var tr = e.target.closest('tr[data-sym]'); if (!tr) return;
     var m = MARKETS.filter(function (x) { return x.sym === tr.dataset.sym; })[0];
@@ -265,20 +287,22 @@ function buildMarket() {
 }
 
 function updateMarket() {
-  MARKETS.forEach(function (m) {
-    var s = state.bid[m.sym], driftScale = m.pip >= 1 ? 3 : 8;
-    s = Math.max(m.pip, s + (Math.random() - 0.5) * m.pip * driftScale); state.bid[m.sym] = s;
-    var hist = state.hist[m.sym]; hist.push(s); if (hist.length > 30) hist.shift();
-    var ask = s + m.spread * m.pip, ch = ((s - state.open[m.sym]) / state.open[m.sym]) * 100; changes[m.sym] = ch;
-    var el = state.el[m.sym]; if (!el) return;
-    if (el.bid.dataset.prev) {
-      var prev = Number(el.bid.dataset.prev);
-      if (s !== prev) { el.bid.classList.remove('flash-up', 'flash-down'); void el.bid.offsetWidth; el.bid.classList.add(s > prev ? 'flash-up' : 'flash-down'); }
-    }
-    el.bid.dataset.prev = String(s); el.bid.textContent = fmtPrice(s, m.dec); el.ask.textContent = fmtPrice(ask, m.dec); el.spr.textContent = m.spread.toFixed(1) + ' pips';
-    var sign = ch >= 0 ? '+' : ''; el.chg.textContent = sign + ch.toFixed(2) + '%'; el.chg.className = 'change-cell ' + (Math.abs(ch) < 0.005 ? 'flat' : (ch > 0 ? 'up' : 'down'));
-    drawSpark(el.cv, hist, ch >= 0);
-  });
+  for (var i = 0; i < MARKETS.length; i++) {
+    (function (m) {
+      var s = state.bid[m.sym], driftScale = m.pip >= 1 ? 3 : 8;
+      s = Math.max(m.pip, s + (Math.random() - 0.5) * m.pip * driftScale); state.bid[m.sym] = s;
+      var hist = state.hist[m.sym]; hist.push(s); if (hist.length > 30) hist.shift();
+      var ask = s + m.spread * m.pip, ch = ((s - state.open[m.sym]) / state.open[m.sym]) * 100; changes[m.sym] = ch;
+      var el = state.el[m.sym]; if (!el) return;
+      if (el.bid.dataset.prev) {
+        var prev = Number(el.bid.dataset.prev);
+        if (s !== prev) { el.bid.classList.remove('flash-up', 'flash-down'); void el.bid.offsetWidth; el.bid.classList.add(s > prev ? 'flash-up' : 'flash-down'); }
+      }
+      el.bid.dataset.prev = String(s); el.bid.textContent = fmtPrice(s, m.dec); el.ask.textContent = fmtPrice(ask, m.dec); el.spr.textContent = m.spread.toFixed(1) + ' pips';
+      var sign = ch >= 0 ? '+' : ''; el.chg.textContent = sign + ch.toFixed(2) + '%'; el.chg.className = 'change-cell ' + (Math.abs(ch) < 0.005 ? 'flat' : (ch > 0 ? 'up' : 'down'));
+      drawSpark(el.cv, hist, ch >= 0);
+    })(MARKETS[i]);
+  }
   var lu = document.querySelector('#lastUpdate'); if (lu) lu.textContent = new Date().toLocaleTimeString();
   updateStrength();
 }
@@ -304,17 +328,18 @@ function updateStrength() {
 function initCalculator() {
   var presets = document.querySelector('#riskPresets'), riskInput = document.querySelector('#calcRisk');
   if (presets && riskInput) {
-    document.querySelectorAll('button', presets).forEach(function (b) {
-      b.addEventListener('click', function () {
-        document.querySelectorAll('button', presets).forEach(function (x) { x.classList.remove('active'); });
-        b.classList.add('active'); riskInput.value = b.dataset.risk;
-      });
-    });
+    var btns = presets.querySelectorAll('button'); 
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+          b.classList.add('active'); riskInput.value = b.dataset.risk;
+        });
+      })(btns[i]);
+    }
   }
   var submit = document.querySelector('#calcSubmit');
-  if (submit) submit.addEventListener('click', calculateLot);
-
-  function calculateLot() {
+  if (submit) submit.addEventListener('click', function () {
     var bal = Number(document.querySelector('#calcBalance').value) || 0, risk = Number(document.querySelector('#calcRisk').value) || 0;
     var sl = Number(document.querySelector('#calcSL').value) || 0, pair = document.querySelector('#calcPair').value;
     var riskAmount = bal * (risk / 100);
@@ -329,7 +354,7 @@ function initCalculator() {
     document.querySelector('#resultMicro').textContent = String(Math.round(lots * 100));
     document.querySelector('#resultRisk').textContent = '$' + riskAmount.toFixed(2);
     document.querySelector('#calcResult').classList.add('show');
-  }
+  });
 }
 
 // 8. PAGES & SERVICES
@@ -358,15 +383,21 @@ function openCheckout(service, plan) {
 }
 
 function initServices() {
-  document.querySelectorAll('[data-service]').forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('.card-cta')) { openCheckout(card.dataset.service, 'Professional'); return; }
-      openService(card.dataset.service);
-    });
-  });
-  document.querySelectorAll('[data-service-link]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); openService(a.dataset.serviceLink); });
-  });
+  var cards = document.querySelectorAll('[data-service]');
+  for (var i = 0; i < cards.length; i++) {
+    (function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.card-cta')) { openCheckout(card.dataset.service, 'Professional'); return; }
+        openService(card.dataset.service);
+      });
+    })(cards[i]);
+  }
+  var links = document.querySelectorAll('[data-service-link]');
+  for (var j = 0; j < links.length; j++) {
+    (function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openService(a.dataset.serviceLink); });
+    })(links[j]);
+  }
   var cta = document.querySelector('#serviceCta');
   if (cta) cta.addEventListener('click', function () { openCheckout(currentService, 'Professional'); });
 }
@@ -389,7 +420,7 @@ var PAGES = {
   privacy: { title: 'Privacy Policy', sub: 'How Bonta FX collects, uses and protects your information.', html: '<p>We collect only the information you submit through our onboarding form — name, email, phone, country, service interest and any MT4/MT5 details you choose to provide.</p><h2>How we use it</h2><ul><li>To contact you about the service you requested</li><li>To activate access and provide support</li><li>To send relevant market updates you can opt out of at any time</li></ul><h2>Storage &amp; sharing</h2><p>We never sell your data. Access is limited to the Bonta FX team. Submissions in this demo are stored in your browser only.</p><h2>Your rights</h2><p>You can request a copy or deletion of your data at any time by emailing ' + EMAIL + '.</p>' },
   terms: { title: 'Terms of Service', sub: 'The agreement between you and Bonta FX.', html: '<p>By using this website or purchasing a Bonta FX service you agree to these terms.</p><h2>Services</h2><p>Bonta FX provides educational content, market analysis, signals and mentorship. We are not a broker and do not hold client funds. All trading decisions are yours.</p><h2>Subscriptions</h2><p>Plans are billed monthly and renew automatically until cancelled. Cancel before your next billing date to avoid further charges.</p><h2>No guarantee</h2><p>No service can guarantee profits. Past performance does not indicate future results. You accept full responsibility for your trading outcomes.</p><h2>Acceptable use</h2><p>You may not resell, redistribute or republish Bonta FX signals or course material without written permission.</p>' },
   risk: { title: 'Risk Disclosure', sub: 'Please read this before trading.', html: '<p>Trading foreign exchange, CFDs, indices, commodities and cryptocurrencies on margin carries a high level of risk and may not be suitable for all investors.</p><h2>Capital risk</h2><p>You could sustain a loss of some or all of your invested capital. Never trade with money you cannot afford to lose.</p><h2>Leverage</h2><p>Leverage magnifies both profits and losses. Use conservative position sizing and always define your stop-loss before entering.</p><h2>No advice</h2><p>Bonta FX content is educational and informational only. It is not personalised financial advice. Consult a licensed professional for advice tailored to your situation.</p><h2>Past performance</h2><p>Any performance figures shown are historical and do not guarantee future results.</p>' },
-  cookies: { title: 'Cookie Policy', sub: 'How this site uses local storage and cookies.', html: '<p>This site uses local storage to remember your theme preference and any content or admin settings you save.</p><h2>What we store</h2><ul><li>Theme preference (dark or light)</li><li>Onboarding submissions made in this browser</li><li>Admin content edits and settings</li></ul><p>No advertising or third-party tracking cookies are set by this site. Embedded TradingView widgets may set their own cookies — see TradingView\'s policy for details.</p><h2>Managing storage</h2><p>You can clear site data at any time through your browser settings.</p>' }
+  cookies: { title: 'Cookie Policy', sub: 'How this site uses local storage and cookies.', html: '<p>This site uses local storage to remember your theme preference and any content or admin settings you save.</p><h2>What we store</h2><ul><li>Theme preference (dark or light)</li><li>Onboarding submissions made in this browser</li><li>Admin content edits and settings</li></ul><p>No advertising or third-party tracking cookies are set by this site. Embedded TradingView widgets may set their own cookies — see TradingView policy for details.</p><h2>Managing storage</h2><p>You can clear site data at any time through your browser settings.</p>' }
 };
 
 function openPage(key) {
@@ -400,30 +431,40 @@ function openPage(key) {
 }
 
 function initPages() {
-  document.querySelectorAll('[data-page]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); openPage(a.dataset.page); });
-  });
+  var links = document.querySelectorAll('[data-page]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openPage(a.dataset.page); });
+    })(links[i]);
+  }
 }
 
 // 9. ADMIN
 function applyContent() {
   var data = LS.get('content', {});
-  document.querySelectorAll('[data-edit]').forEach(function (el) { if (data[el.dataset.edit] != null) el.innerHTML = data[el.dataset.edit]; });
+  var els = document.querySelectorAll('[data-edit]');
+  for (var i = 0; i < els.length; i++) {
+    if (data[els[i].dataset.edit] != null) els[i].innerHTML = data[els[i].dataset.edit];
+  }
 }
 
 function buildEditor() {
   var list = document.querySelector('#adminEditList'); if (!list) return; list.innerHTML = '';
-  document.querySelectorAll('[data-edit]').forEach(function (el) {
-    var row = document.createElement('div'); row.className = 'admin-edit-row';
-    var label = el.dataset.editLabel || el.dataset.edit, val = el.innerHTML, long = val.length > 70 || el.tagName === 'P';
-    row.innerHTML = '<div class="admin-edit-head"><span class="admin-edit-dot"></span><label>' + escText(label) + '</label></div>' + (long ? '<textarea data-edit-key="' + escAttr(el.dataset.edit) + '">' + escText(val) + '</textarea>' : '<input type="text" data-edit-key="' + escAttr(el.dataset.edit) + '" value="' + escAttr(val) + '" />');
-    list.appendChild(row);
-  });
+  var els = document.querySelectorAll('[data-edit]');
+  for (var i = 0; i < els.length; i++) {
+    (function (el) {
+      var row = document.createElement('div'); row.className = 'admin-edit-row';
+      var label = el.dataset.editLabel || el.dataset.edit, val = el.innerHTML, long = val.length > 70 || el.tagName === 'P';
+      row.innerHTML = '<div class="admin-edit-head"><span class="admin-edit-dot"></span><label>' + escText(label) + '</label></div>' + (long ? '<textarea data-edit-key="' + escAttr(el.dataset.edit) + '">' + escText(val) + '</textarea>' : '<input type="text" data-edit-key="' + escAttr(el.dataset.edit) + '" value="' + escAttr(val) + '" />');
+      list.appendChild(row);
+    })(els[i]);
+  }
 }
 
 function saveContent() {
   var data = LS.get('content', {});
-  document.querySelectorAll('[data-edit-key]').forEach(function (inp) { data[inp.dataset.editKey] = inp.value; });
+  var inputs = document.querySelectorAll('[data-edit-key]');
+  for (var i = 0; i < inputs.length; i++) { data[inputs[i].dataset.editKey] = inputs[i].value; }
   LS.set('content', data); applyContent();
   var btn = document.querySelector('#adminSaveContent');
   if (btn) { var old = btn.textContent; btn.textContent = 'Saved ✓'; setTimeout(function () { btn.textContent = old; }, 1600); }
@@ -463,12 +504,16 @@ function initAdmin() {
   });
   var logout = document.querySelector('#adminLogout');
   if (logout) logout.addEventListener('click', function () { sessionStorage.removeItem(PFX + 'admin'); showAdminApp(false); });
-  document.querySelectorAll('.admin-tab').forEach(function (t) {
-    t.addEventListener('click', function () {
-      document.querySelectorAll('.admin-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
-      document.querySelectorAll('.admin-panel').forEach(function (p) { p.style.display = p.dataset.panel === t.dataset.tab ? '' : 'none'; });
-    });
-  });
+  var tabs = document.querySelectorAll('.admin-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    (function (t) {
+      t.addEventListener('click', function () {
+        for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('active', tabs[j] === t);
+        var panels = document.querySelectorAll('.admin-panel');
+        for (var k = 0; k < panels.length; k++) panels[k].style.display = panels[k].dataset.panel === t.dataset.tab ? '' : 'none';
+      });
+    })(tabs[i]);
+  }
   var refresh = document.querySelector('#adminRefresh'); if (refresh) refresh.addEventListener('click', renderSubs);
   var clear = document.querySelector('#adminClearSubs');
   if (clear) clear.addEventListener('click', function () { if (!confirm('Clear all submissions?')) return; LS.set('subs', []); renderSubs(); });
