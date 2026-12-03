@@ -4,7 +4,7 @@
 
 // 1. CONFIG & HELPERS
 const PFX = 'bontafx_';
-const WA_NUMBER = '254700000000';
+const WA_NUMBER = '254792568714'; // UPDATED WHATSAPP NUMBER
 const TG_LINK = 'https://t.me/bontafx';
 const EMAIL = 'support@bontafx.com';
 const DEFAULT_ADMIN = 'bonta2024';
@@ -153,6 +153,17 @@ function initActions() {
     if (act === 'whatsapp') window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg || 'Hi Bonta FX!'), '_blank', 'noopener');
     else if (act === 'telegram') window.open(TG_LINK, '_blank', 'noopener');
     else if (act === 'email') window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Bonta FX enquiry') + '&body=' + encodeURIComponent(msg);
+  });
+}
+
+function initOverlayClosers() {
+  document.addEventListener('click', function (e) {
+    var closer = e.target.closest('[data-close-overlay]');
+    if (closer) {
+      e.preventDefault();
+      var overlay = closer.closest('.page-overlay');
+      if (overlay) closeOverlayEl(overlay);
+    }
   });
 }
 
@@ -536,7 +547,7 @@ function initAdmin() {
 // 10. INIT
 function init() {
   var year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
-  initTheme(); initPreloader(); initNav(); initReveal(); initActions(); initFaq(); initSlider(); initCalculator(); initServices(); initCheckout(); initPages(); initAdmin(); initPasswordToggles(); initEsc();
+  initTheme(); initPreloader(); initNav(); initReveal(); initActions(); initOverlayClosers(); initFaq(); initSlider(); initCalculator(); initServices(); initCheckout(); initPages(); initAdmin(); initPasswordToggles(); initEsc();
   applyContent(); buildEditor(); renderTicker(); buildMarket(); updateMarket(); setInterval(updateMarket, 2500);
 }
 
