@@ -9,21 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<!-- Make sure your CSS file is inside a folder named 'css' -->
-<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/style.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='20' fill='%230a1836'/%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23f5b301' stroke-width='1.8'/%3E%3Cpath d='M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38' fill='none' stroke='%23f5b301' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 </head>
 <body>
 
-<!-- ============================================================
-     PRELOADER
-============================================================ -->
+<!-- PRELOADER -->
 <div id="preloader">
   <canvas id="preloaderChart"></canvas>
   <div class="preloader-content">
     <div class="preloader-logo">
       <span class="preloader-icon" aria-hidden="true">
-        <!-- Added width and height -->
         <svg viewBox="0 0 120 120" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="pGold" x1="0" y1="0" x2="0" y2="1">
@@ -37,11 +33,8 @@
             </linearGradient>
           </defs>
           <circle cx="60" cy="60" r="55" fill="none" stroke="url(#pGold)" stroke-width="1.8"/>
-          <path d="M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38"
-                fill="none" stroke="url(#pGold)" stroke-width="11"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.4 32.5 A 55 55 0 0 1 87.5 12.4" fill="none"
-                stroke="url(#pSilver)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38" fill="none" stroke="url(#pGold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.4 32.5 A 55 55 0 0 1 87.5 12.4" fill="none" stroke="url(#pSilver)" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </span>
       <span class="preloader-text">
@@ -56,14 +49,11 @@
 
 <div id="progress"></div>
 
-<!-- ============================================================
-     NAV
-============================================================ -->
+<!-- NAV -->
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#home" class="logo" aria-label="Trade with Bonta FX — home">
       <span class="logo-icon" aria-hidden="true">
-        <!-- Added width and height -->
         <svg viewBox="0 0 120 120" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="lfxGold" x1="0" y1="0" x2="0" y2="1">
@@ -77,11 +67,8 @@
             </linearGradient>
           </defs>
           <circle cx="60" cy="60" r="55" fill="none" stroke="url(#lfxGold)" stroke-width="1.8"/>
-          <path d="M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38"
-                fill="none" stroke="url(#lfxGold)" stroke-width="11"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.4 32.5 A 55 55 0 0 1 87.5 12.4" fill="none"
-                stroke="url(#lfxSilver)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38" fill="none" stroke="url(#lfxGold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.4 32.5 A 55 55 0 0 1 87.5 12.4" fill="none" stroke="url(#lfxSilver)" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </span>
       <span class="logo-divider" aria-hidden="true"></span>
@@ -140,18 +127,14 @@
   </div>
 </aside>
 
-<!-- ============================================================
-     TICKER
-============================================================ -->
+<!-- TICKER -->
 <div class="ticker-wrap">
   <div class="tradingview-widget-container" id="tickerContainer">
     <div class="tradingview-widget-container__widget"></div>
   </div>
 </div>
 
-<!-- ============================================================
-     HERO
-============================================================ -->
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="container hero-single">
     <div data-reveal>
@@ -159,10 +142,7 @@
       <h1 data-edit="hero.title" data-edit-label="Hero — Main Heading">Trade Smarter.<br /><span class="grad-gold">Profit Faster.</span></h1>
       <p class="lead" data-edit="hero.lead" data-edit-label="Hero — Lead Paragraph">BONTA FX gives you institutional-grade tools, real-time market intelligence and expert-guided strategies — so you can trade the world's markets with clarity and confidence.</p>
       <div class="hero-actions">
-        <a href="#tools" class="btn btn-accent">
-          Try Free Tools
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <a href="#tools" class="btn btn-accent">Try Free Tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#services" class="btn btn-ghost">Explore Services</a>
       </div>
       <div class="hero-stats">
@@ -174,26 +154,17 @@
   </div>
 </section>
 
-<!-- ============================================================
-     TRUST
-============================================================ -->
+<!-- TRUST -->
 <div class="trust">
   <div class="container trust-inner">
     <p>Regulated &amp; Secured By</p>
     <div class="trust-logos">
-      <span>MetaTrader 5</span>
-      <span>TradingView</span>
-      <span>Visa</span>
-      <span>Mastercard</span>
-      <span>Bitcoin</span>
-      <span>USDT</span>
+      <span>MetaTrader 5</span><span>TradingView</span><span>Visa</span><span>Mastercard</span><span>Bitcoin</span><span>USDT</span>
     </div>
   </div>
 </div>
 
-<!-- ============================================================
-     ABOUT
-============================================================ -->
+<!-- ABOUT -->
 <section class="section" id="about">
   <div class="container">
     <div class="about-single" data-reveal="left">
@@ -214,9 +185,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     SERVICES
-============================================================ -->
+<!-- SERVICES -->
 <section class="section" id="services" style="background:linear-gradient(180deg,transparent,rgba(var(--glow-rgb),.04),transparent)">
   <div class="container">
     <div class="section-head center" data-reveal>
@@ -271,9 +240,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     MARKETS
-============================================================ -->
+<!-- MARKETS -->
 <section class="section" id="markets">
   <div class="container">
     <div class="section-head" data-reveal>
@@ -288,9 +255,7 @@
     <div class="table-wrap" data-reveal="scale">
       <table class="market-table loading" id="marketTable">
         <thead>
-          <tr>
-            <th>Instrument</th><th>Bid</th><th>Ask</th><th>Change (1H)</th><th>Spread</th><th>Trend</th>
-          </tr>
+          <tr><th>Instrument</th><th>Bid</th><th>Ask</th><th>Change (1H)</th><th>Spread</th><th>Trend</th></tr>
         </thead>
         <tbody id="marketBody"></tbody>
       </table>
@@ -298,9 +263,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     TOOLS
-============================================================ -->
+<!-- TOOLS -->
 <section class="section" id="tools" style="background:linear-gradient(180deg,transparent,rgba(var(--glow-rgb),.05),transparent)">
   <div class="container">
     <div class="section-head center" data-reveal>
@@ -308,103 +271,52 @@
       <h2>Calculate. Analyze. <span class="grad-gold">Trade Smarter.</span></h2>
       <p>Two professional-grade tools every trader needs — free, no sign-up, and instant.</p>
     </div>
-
     <div class="tools-grid">
-
       <div class="tool-card" data-reveal>
         <div class="tool-head">
-          <div class="tool-icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2"/>
-              <path d="M7 8h2M7 12h2M7 16h2M11 8h6M11 12h6M11 16h6"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Lot Size Calculator</h3>
-            <p>Find the exact position size for your risk</p>
-          </div>
+          <div class="tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h2M7 12h2M7 16h2M11 8h6M11 12h6M11 16h6"/></svg></div>
+          <div><h3>Lot Size Calculator</h3><p>Find the exact position size for your risk</p></div>
         </div>
         <div class="tool-body">
-          <div class="tool-field">
-            <label for="calcBalance">Account Balance (USD)</label>
-            <input type="number" id="calcBalance" value="1000" min="1" step="1" />
-          </div>
+          <div class="tool-field"><label for="calcBalance">Account Balance (USD)</label><input type="number" id="calcBalance" value="1000" min="1" step="1" /></div>
           <div class="tool-field">
             <label>Risk Percentage</label>
             <div class="risk-presets" id="riskPresets">
-              <button type="button" data-risk="0.5">0.5%</button>
-              <button type="button" data-risk="1" class="active">1%</button>
-              <button type="button" data-risk="2">2%</button>
-              <button type="button" data-risk="3">3%</button>
+              <button type="button" data-risk="0.5">0.5%</button><button type="button" data-risk="1" class="active">1%</button><button type="button" data-risk="2">2%</button><button type="button" data-risk="3">3%</button>
             </div>
             <input type="number" id="calcRisk" value="1" min="0.1" max="100" step="0.1" />
           </div>
-          <div class="tool-field">
-            <label for="calcSL">Stop Loss (pips)</label>
-            <input type="number" id="calcSL" value="20" min="1" step="1" />
-          </div>
+          <div class="tool-field"><label for="calcSL">Stop Loss (pips)</label><input type="number" id="calcSL" value="20" min="1" step="1" /></div>
           <div class="tool-field">
             <label for="calcPair">Currency Pair</label>
             <select id="calcPair">
-              <option value="EURUSD">EUR / USD</option>
-              <option value="GBPUSD">GBP / USD</option>
-              <option value="USDJPY">USD / JPY</option>
-              <option value="AUDUSD">AUD / USD</option>
-              <option value="USDCAD">USD / CAD</option>
-              <option value="USDCHF">USD / CHF</option>
-              <option value="NZDUSD">NZD / USD</option>
-              <option value="XAUUSD">XAU / USD (Gold)</option>
+              <option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="AUDUSD">AUD / USD</option><option value="USDCAD">USD / CAD</option><option value="USDCHF">USD / CHF</option><option value="NZDUSD">NZD / USD</option><option value="XAUUSD">XAU / USD (Gold)</option>
             </select>
           </div>
           <button class="tool-submit" id="calcSubmit">Calculate Position Size</button>
-
           <div class="tool-result" id="calcResult">
-            <div class="result-main">
-              <span>Position Size</span>
-              <b id="resultLots">0.00</b>
-              <span>standard lots</span>
-            </div>
+            <div class="result-main"><span>Position Size</span><b id="resultLots">0.00</b><span>standard lots</span></div>
             <div class="result-row"><span>Mini lots</span><b id="resultMini">0.0</b></div>
             <div class="result-row"><span>Micro lots</span><b id="resultMicro">0</b></div>
             <div class="result-row"><span>Risk amount</span><b id="resultRisk">$0.00</b></div>
           </div>
         </div>
       </div>
-
       <div class="tool-card" data-reveal>
         <div class="tool-head">
-          <div class="tool-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 20h18"/>
-              <rect x="4" y="12" width="3" height="8"/>
-              <rect x="9" y="8" width="3" height="12"/>
-              <rect x="14" y="4" width="3" height="16"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Currency Strength Meter</h3>
-            <p>Live strength ranking of the 8 majors</p>
-          </div>
+          <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="12" width="3" height="8"/><rect x="9" y="8" width="3" height="12"/><rect x="14" y="4" width="3" height="16"/></svg></div>
+          <div><h3>Currency Strength Meter</h3><p>Live strength ranking of the 8 majors</p></div>
         </div>
         <div class="tool-body">
-          <div class="strength-list" id="strengthList">
-            <div style="text-align:center;padding:30px 0;color:var(--muted);font-size:.9rem">
-              Loading live data…
-            </div>
-          </div>
-          <p class="strength-note">
-            Stronger currencies are more likely to trend. Look for buys on the strongest vs sells on the weakest.
-          </p>
+          <div class="strength-list" id="strengthList"><div style="text-align:center;padding:30px 0;color:var(--muted);font-size:.9rem">Loading live data…</div></div>
+          <p class="strength-note">Stronger currencies are more likely to trend. Look for buys on the strongest vs sells on the weakest.</p>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     PLANS
-============================================================ -->
+<!-- PLANS -->
 <section class="section" id="plans" style="background:linear-gradient(180deg,transparent,rgba(var(--glow-rgb),.04),transparent)">
   <div class="container">
     <div class="section-head center" data-reveal>
@@ -417,47 +329,28 @@
         <h3>Starter</h3>
         <div class="price" data-edit="plan.starter.price" data-edit-label="Starter Plan — Price">$49<small>/month</small></div>
         <p>Perfect for traders finding their footing.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 3–5 signals per week</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Basic market analysis</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Community chat access</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Beginner video course</li>
-        </ul>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 3–5 signals per week</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Basic market analysis</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Community chat access</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Beginner video course</li></ul>
         <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to subscribe to the Starter plan.">Choose Starter</a>
       </div>
       <div class="plan featured" data-reveal>
         <h3>Professional</h3>
         <div class="price" data-edit="plan.pro.price" data-edit-label="Professional Plan — Price">$129<small>/month</small></div>
         <p>Our most popular plan for active traders.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 15–20 premium signals weekly</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Daily live market breakdowns</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Copy trading access</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Risk management toolkit</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Priority support</li>
-        </ul>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 15–20 premium signals weekly</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Daily live market breakdowns</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Copy trading access</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Risk management toolkit</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Priority support</li></ul>
         <a href="#" class="btn btn-accent btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to subscribe to the Professional plan.">Choose Professional</a>
       </div>
       <div class="plan" data-reveal>
         <h3>VIP Elite</h3>
         <div class="price" data-edit="plan.vip.price" data-edit-label="VIP Plan — Price">$299<small>/month</small></div>
         <p>Full-service support for serious capital.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Unlimited VIP signals</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 1-on-1 mentorship calls</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Custom strategy building</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Dedicated account manager</li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Funded account fast-track</li>
-        </ul>
+        <ul><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Unlimited VIP signals</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 1-on-1 mentorship calls</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Custom strategy building</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Dedicated account manager</li><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Funded account fast-track</li></ul>
         <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to subscribe to the VIP Elite plan.">Choose VIP Elite</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     TESTIMONIALS
-============================================================ -->
+<!-- TESTIMONIALS -->
 <section class="section" id="testimonials">
   <div class="container">
     <div class="section-head center" data-reveal>
@@ -467,30 +360,10 @@
     <div style="max-width:880px;margin-inline:auto" data-reveal="scale">
       <div class="slider">
         <div class="slides" id="slides">
-          <div class="slide">
-            <div class="quote-mark">"</div>
-            <div class="stars">★★★★★</div>
-            <p>The signals are genuinely well-researched, not random alerts. My win rate improved noticeably within two months of joining Bonta FX.</p>
-            <div class="who"><div class="avatar">DM</div><div><b>Daniel M.</b><small>Retail Trader · Nairobi</small></div></div>
-          </div>
-          <div class="slide">
-            <div class="quote-mark">"</div>
-            <div class="stars">★★★★★</div>
-            <p>What sold me was the mentorship. Having someone review my charts and correct my risk habits changed everything about how I trade.</p>
-            <div class="who"><div class="avatar">SA</div><div><b>Sofia A.</b><small>Part-time Trader · London</small></div></div>
-          </div>
-          <div class="slide">
-            <div class="quote-mark">"</div>
-            <div class="stars">★★★★★</div>
-            <p>Execution is fast, spreads are tight and support actually replies. After three years with other brokers, this is a breath of fresh air.</p>
-            <div class="who"><div class="avatar">JK</div><div><b>James K.</b><small>Swing Trader · Cape Town</small></div></div>
-          </div>
-          <div class="slide">
-            <div class="quote-mark">"</div>
-            <div class="stars">★★★★★</div>
-            <p>The Straddle EA alone paid for my subscription in the first week. Clean logic, tight risk controls, and it just works.</p>
-            <div class="who"><div class="avatar">RN</div><div><b>Rachel N.</b><small>EA Trader · Dubai</small></div></div>
-          </div>
+          <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>The signals are genuinely well-researched, not random alerts. My win rate improved noticeably within two months of joining Bonta FX.</p><div class="who"><div class="avatar">DM</div><div><b>Daniel M.</b><small>Retail Trader · Nairobi</small></div></div></div>
+          <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>What sold me was the mentorship. Having someone review my charts and correct my risk habits changed everything about how I trade.</p><div class="who"><div class="avatar">SA</div><div><b>Sofia A.</b><small>Part-time Trader · London</small></div></div></div>
+          <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>Execution is fast, spreads are tight and support actually replies. After three years with other brokers, this is a breath of fresh air.</p><div class="who"><div class="avatar">JK</div><div><b>James K.</b><small>Swing Trader · Cape Town</small></div></div></div>
+          <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>The Straddle EA alone paid for my subscription in the first week. Clean logic, tight risk controls, and it just works.</p><div class="who"><div class="avatar">RN</div><div><b>Rachel N.</b><small>EA Trader · Dubai</small></div></div></div>
         </div>
       </div>
       <div class="slider-nav" id="sliderNav"></div>
@@ -498,9 +371,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     FAQ
-============================================================ -->
+<!-- FAQ -->
 <section class="section" id="faq">
   <div class="container">
     <div class="section-head center" data-reveal>
@@ -508,94 +379,50 @@
       <h2>Questions? <span class="grad-gold">Answered.</span></h2>
       <p>Everything you need to know before you start trading with Bonta FX.</p>
     </div>
-
     <div class="faq" id="faqList">
-      <div class="faq-item">
-        <button class="faq-q" type="button">How do I start with Bonta FX? <i>+</i></button>
-        <div class="faq-a"><p>Pick a plan, complete the short onboarding form, and you'll receive access to your signals dashboard, the community chat and your onboarding call within 24 hours.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button">Do I need my own broker account? <i>+</i></button>
-        <div class="faq-a"><p>Yes. Bonta FX is a research, signals and mentorship service — not a broker. You trade through your own MT4/MT5 broker, which means your funds always stay in your control.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button">How much capital do I need to begin? <i>+</i></button>
-        <div class="faq-a"><p>You can start with as little as $100 on a micro account. Our lot-size calculator is designed to keep your risk at 1–2% per trade regardless of account size.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button">Are the signals suitable for beginners? <i>+</i></button>
-        <div class="faq-a"><p>Absolutely. Every signal includes the entry, stop-loss, take-profit and a short written rationale, so you learn the "why" behind each trade instead of just copying it.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button">Can I cancel my subscription anytime? <i>+</i></button>
-        <div class="faq-a"><p>Yes — all plans are month-to-month with no lock-in contract. Cancel before your next billing date and you won't be charged again.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button">How do I get support? <i>+</i></button>
-        <div class="faq-a"><p>Reach us on WhatsApp or Telegram any time. Professional and VIP members get priority routing, and VIP Elite members have a dedicated account manager.</p></div>
-      </div>
+      <div class="faq-item"><button class="faq-q" type="button">How do I start with Bonta FX? <i>+</i></button><div class="faq-a"><p>Pick a plan, complete the short onboarding form, and you'll receive access to your signals dashboard, the community chat and your onboarding call within 24 hours.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Do I need my own broker account? <i>+</i></button><div class="faq-a"><p>Yes. Bonta FX is a research, signals and mentorship service — not a broker. You trade through your own MT4/MT5 broker, which means your funds always stay in your control.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">How much capital do I need to begin? <i>+</i></button><div class="faq-a"><p>You can start with as little as $100 on a micro account. Our lot-size calculator is designed to keep your risk at 1–2% per trade regardless of account size.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Are the signals suitable for beginners? <i>+</i></button><div class="faq-a"><p>Absolutely. Every signal includes the entry, stop-loss, take-profit and a short written rationale, so you learn the "why" behind each trade instead of just copying it.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Can I cancel my subscription anytime? <i>+</i></button><div class="faq-a"><p>Yes — all plans are month-to-month with no lock-in contract. Cancel before your next billing date and you won't be charged again.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">How do I get support? <i>+</i></button><div class="faq-a"><p>Reach us on WhatsApp or Telegram any time. Professional and VIP members get priority routing, and VIP Elite members have a dedicated account manager.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     CTA
-============================================================ -->
+<!-- CTA -->
 <section class="section section--tight">
   <div class="container">
     <div class="cta-band" data-reveal>
       <h2>Ready To Trade With <span class="grad-gold">Bonta FX?</span></h2>
       <p>Join thousands of traders who stopped guessing and started trading with a system. Talk to our team and get your first signals this week.</p>
       <div class="hero-actions">
-        <a href="#" class="btn btn-wa" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to get started.">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.8 8-8.3 8z"/></svg>
-          Chat on WhatsApp
-        </a>
-        <a href="#" class="btn btn-tg" data-action="telegram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3L2 10.5l6.5 2.4L10 20l3-3.6 5.4 3.9L22 3zM9.6 15.6l-.4 4.1-1.9-4.2L20 5.4 9.6 15.6z"/></svg>
-          Join Telegram
-        </a>
+        <a href="#" class="btn btn-wa" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to get started."><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.8 8-8.3 8z"/></svg> Chat on WhatsApp</a>
+        <a href="#" class="btn btn-tg" data-action="telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3L2 10.5l6.5 2.4L10 20l3-3.6 5.4 3.9L22 3zM9.6 15.6l-.4 4.1-1.9-4.2L20 5.4 9.6 15.6z"/></svg> Join Telegram</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     FOOTER
-============================================================ -->
+<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="#home" class="logo" aria-label="Bonta FX">
           <span class="logo-icon" aria-hidden="true">
-            <!-- Added width and height -->
             <svg viewBox="0 0 120 120" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="ftGold" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffd75e"/>
-                  <stop offset="50%" stop-color="#f5b301"/>
-                  <stop offset="100%" stop-color="#9a6800"/>
-                </linearGradient>
-                <linearGradient id="ftSilver" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="100%" stop-color="#b8c2d0"/>
-                </linearGradient>
+                <linearGradient id="ftGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd75e"/><stop offset="50%" stop-color="#f5b301"/><stop offset="100%" stop-color="#9a6800"/></linearGradient>
+                <linearGradient id="ftSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#b8c2d0"/></linearGradient>
               </defs>
               <circle cx="60" cy="60" r="55" fill="none" stroke="url(#ftGold)" stroke-width="1.8"/>
-              <path d="M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38"
-                    fill="none" stroke="url(#ftGold)" stroke-width="11"
-                    stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12.4 32.5 A 55 55 0 0 1 87.5 12.4" fill="none"
-                    stroke="url(#ftSilver)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38" fill="none" stroke="url(#ftGold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.4 32.5 A 55 55 0 0 1 87.5 12.4" fill="none" stroke="url(#ftSilver)" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </span>
           <span class="logo-divider" aria-hidden="true"></span>
-          <span class="logo-text">
-            <em>TRADE WITH</em>
-            <b>BONTA <span class="fx">FX</span></b>
-            <small>LEARN · TRADE · GROW</small>
-          </span>
+          <span class="logo-text"><em>TRADE WITH</em><b>BONTA <span class="fx">FX</span></b><small>LEARN · TRADE · GROW</small></span>
         </a>
         <p>Premium forex signals, copy trading and account management — built to give every trader an institutional edge.</p>
         <div class="socials">
@@ -604,181 +431,61 @@
           <a href="#" data-action="email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.5l8 5 8-5V6H4zm16 12V8.9l-8 5-8-5V18h16z"/></svg></a>
         </div>
       </div>
-
-      <div class="foot-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#plans">Pricing</a></li>
-          <li><a href="#testimonials">Reviews</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#" data-service-link="signals">Trading Signals</a></li>
-          <li><a href="#" data-service-link="copy">Copy Trading</a></li>
-          <li><a href="#" data-service-link="management">Account Management</a></li>
-          <li><a href="#" data-service-link="education">Mentorship</a></li>
-          <li><a href="#" data-service-link="straddle">Straddle EA</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#" data-page="privacy">Privacy Policy</a></li>
-          <li><a href="#" data-page="terms">Terms of Service</a></li>
-          <li><a href="#" data-page="risk">Risk Disclosure</a></li>
-          <li><a href="#" data-page="cookies">Cookie Policy</a></li>
-          <li><a href="#" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to get in touch.">Contact Us</a></li>
-        </ul>
-      </div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#plans">Pricing</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="foot-col"><h4>Services</h4><ul><li><a href="#" data-service-link="signals">Trading Signals</a></li><li><a href="#" data-service-link="copy">Copy Trading</a></li><li><a href="#" data-service-link="management">Account Management</a></li><li><a href="#" data-service-link="education">Mentorship</a></li><li><a href="#" data-service-link="straddle">Straddle EA</a></li></ul></div>
+      <div class="foot-col"><h4>Legal</h4><ul><li><a href="#" data-page="privacy">Privacy Policy</a></li><li><a href="#" data-page="terms">Terms of Service</a></li><li><a href="#" data-page="risk">Risk Disclosure</a></li><li><a href="#" data-page="cookies">Cookie Policy</a></li><li><a href="#" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to get in touch.">Contact Us</a></li></ul></div>
     </div>
-
-    <div class="risk">
-      <strong>Risk Warning:</strong> Trading foreign exchange, CFDs and cryptocurrencies on margin carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. You could sustain a loss of some or all of your invested capital. Never trade with money you cannot afford to lose. Bonta FX provides educational content, market analysis and signal services only — we are not a broker and do not hold client funds.
-    </div>
-
-    <div class="foot-bottom">
-      <span>&copy; <span id="year">2025</span> Bonta FX. All rights reserved.</span>
-      <span>Learn · Trade · Grow</span>
-    </div>
+    <div class="risk"><strong>Risk Warning:</strong> Trading foreign exchange, CFDs and cryptocurrencies on margin carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. You could sustain a loss of some or all of your invested capital. Never trade with money you cannot afford to lose. Bonta FX provides educational content, market analysis and signal services only — we are not a broker and do not hold client funds.</div>
+    <div class="foot-bottom"><span>&copy; <span id="year">2025</span> Bonta FX. All rights reserved.</span><span>Learn · Trade · Grow</span></div>
   </div>
 </footer>
 
-<!-- ============================================================
-     FLOATING ACTIONS
-============================================================ -->
-<button class="to-top" id="toTop" aria-label="Back to top">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
+<!-- FLOATING ACTIONS -->
+<button class="to-top" id="toTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a href="#" class="wa" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to know more about your services." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.8 8-8.3 8z"/></svg></a>
 
-<a href="#" class="wa" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to know more about your services." aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.2 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.8 8-8.3 8z"/></svg>
-</a>
-
-<!-- ============================================================
-     SERVICE OVERLAY
-============================================================ -->
+<!-- OVERLAYS & MODALS -->
 <div class="page-overlay" id="serviceOverlay" aria-hidden="true">
   <div class="page-inner">
-    <button class="page-back" type="button" data-close-overlay>
-      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back
-    </button>
-    <h1 class="page-title" id="serviceTitle">Service</h1>
-    <p class="page-subtitle" id="serviceSubtitle"></p>
+    <button class="page-back" type="button" data-close-overlay><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back</button>
+    <h1 class="page-title" id="serviceTitle">Service</h1><p class="page-subtitle" id="serviceSubtitle"></p>
     <div class="page-content" id="serviceContent"></div>
-    <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap">
-      <button class="btn btn-accent" type="button" id="serviceCta">Get Started</button>
-      <a href="#" class="btn btn-ghost" data-action="whatsapp" data-message="Hi Bonta FX, I have a question about your services.">Ask a Question</a>
-    </div>
+    <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-accent" type="button" id="serviceCta">Get Started</button><a href="#" class="btn btn-ghost" data-action="whatsapp" data-message="Hi Bonta FX, I have a question about your services.">Ask a Question</a></div>
   </div>
 </div>
 
-<!-- ============================================================
-     CHECKOUT / ONBOARDING OVERLAY
-============================================================ -->
 <div class="page-overlay" id="checkoutOverlay" aria-hidden="true">
   <div class="page-inner">
-    <button class="page-back" type="button" data-close-overlay>
-      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back
-    </button>
-
+    <button class="page-back" type="button" data-close-overlay><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back</button>
     <div class="form-card">
       <h1>Get Started With Bonta FX</h1>
       <p class="form-sub">Fill in your details and our team will reach out within 24 hours to activate your access. Need help? <a href="#" data-action="whatsapp" data-message="Hi Bonta FX, I need help with onboarding.">Message us on WhatsApp</a>.</p>
-
       <form id="checkoutForm" novalidate>
         <div class="form-row-2">
-          <div class="form-field">
-            <label for="coName">Full Name</label>
-            <input type="text" id="coName" name="name" placeholder="John Doe" required />
-          </div>
-          <div class="form-field">
-            <label for="coEmail">Email Address</label>
-            <input type="email" id="coEmail" name="email" placeholder="you@example.com" required />
-          </div>
+          <div class="form-field"><label for="coName">Full Name</label><input type="text" id="coName" name="name" placeholder="John Doe" required /></div>
+          <div class="form-field"><label for="coEmail">Email Address</label><input type="email" id="coEmail" name="email" placeholder="you@example.com" required /></div>
         </div>
-
         <div class="form-row-2">
-          <div class="form-field">
-            <label for="coPhone">WhatsApp Number</label>
-            <input type="tel" id="coPhone" name="phone" placeholder="+254 700 000 000" required />
-          </div>
-          <div class="form-field">
-            <label for="coCountry">Country</label>
-            <select id="coCountry" name="country" required>
-              <option value="">Select country</option>
-              <option>Kenya</option>
-              <option>Nigeria</option>
-              <option>South Africa</option>
-              <option>Ghana</option>
-              <option>Uganda</option>
-              <option>Tanzania</option>
-              <option>United Kingdom</option>
-              <option>United States</option>
-              <option>United Arab Emirates</option>
-              <option>Other</option>
-            </select>
-          </div>
+          <div class="form-field"><label for="coPhone">WhatsApp Number</label><input type="tel" id="coPhone" name="phone" placeholder="+254 700 000 000" required /></div>
+          <div class="form-field"><label for="coCountry">Country</label><select id="coCountry" name="country" required><option value="">Select country</option><option>Kenya</option><option>Nigeria</option><option>South Africa</option><option>Ghana</option><option>Uganda</option><option>Tanzania</option><option>United Kingdom</option><option>United States</option><option>United Arab Emirates</option><option>Other</option></select></div>
         </div>
-
         <div class="form-row-2">
-          <div class="form-field">
-            <label for="coService">Service</label>
-            <select id="coService" name="service" required>
-              <option value="signals">Premium Trading Signals</option>
-              <option value="copy">Copy Trading</option>
-              <option value="management">Account Management</option>
-              <option value="education">Education &amp; Mentorship</option>
-              <option value="funded">Funded Challenges</option>
-              <option value="risk">Risk Management Tools</option>
-              <option value="straddle">Straddle EA</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="coPlan">Plan</label>
-            <select id="coPlan" name="plan" required>
-              <option value="Starter">Starter — $49/mo</option>
-              <option value="Professional" selected>Professional — $129/mo</option>
-              <option value="VIP Elite">VIP Elite — $299/mo</option>
-            </select>
-          </div>
+          <div class="form-field"><label for="coService">Service</label><select id="coService" name="service" required><option value="signals">Premium Trading Signals</option><option value="copy">Copy Trading</option><option value="management">Account Management</option><option value="education">Education &amp; Mentorship</option><option value="funded">Funded Challenges</option><option value="risk">Risk Management Tools</option><option value="straddle">Straddle EA</option></select></div>
+          <div class="form-field"><label for="coPlan">Plan</label><select id="coPlan" name="plan" required><option value="Starter">Starter — $49/mo</option><option value="Professional" selected>Professional — $129/mo</option><option value="VIP Elite">VIP Elite — $299/mo</option></select></div>
         </div>
-
         <div class="form-divider"><span>Optional — MT4 / MT5 Details</span></div>
-
         <div class="form-row-2">
-          <div class="form-field">
-            <label for="coAccount">MT5 Account Number <span class="optional">(optional)</span></label>
-            <input type="text" id="coAccount" name="mt5account" placeholder="12345678" />
-          </div>
+          <div class="form-field"><label for="coAccount">MT5 Account Number <span class="optional">(optional)</span></label><input type="text" id="coAccount" name="mt5account" placeholder="12345678" /></div>
           <div class="form-field">
             <label for="coPassword">MT5 Password <span class="optional">(optional)</span></label>
             <div class="password-wrapper">
               <input type="password" id="coPassword" name="mt5password" placeholder="••••••••" />
-              <button type="button" class="password-toggle" data-pw-toggle aria-label="Show password">
-                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>
-              </button>
+              <button type="button" class="password-toggle" data-pw-toggle aria-label="Show password"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg></button>
             </div>
           </div>
         </div>
-
-        <div class="form-field">
-          <label for="coNotes">Anything We Should Know? <span class="optional">(optional)</span></label>
-          <textarea id="coNotes" name="notes" placeholder="Your experience level, account size, goals…"></textarea>
-        </div>
-
-        <div class="form-checkbox">
-          <input type="checkbox" id="coTerms" name="terms" required />
-          <label for="coTerms">I have read and accept the <a href="#" data-page="terms">Terms of Service</a> and <a href="#" data-page="risk">Risk Disclosure</a>.</label>
-        </div>
-
+        <div class="form-field"><label for="coNotes">Anything We Should Know? <span class="optional">(optional)</span></label><textarea id="coNotes" name="notes" placeholder="Your experience level, account size, goals…"></textarea></div>
+        <div class="form-checkbox"><input type="checkbox" id="coTerms" name="terms" required /><label for="coTerms">I have read and accept the <a href="#" data-page="terms">Terms of Service</a> and <a href="#" data-page="risk">Risk Disclosure</a>.</label></div>
         <button type="submit" class="form-submit" id="checkoutSubmit">Submit Application</button>
         <div class="form-success" id="checkoutSuccess">✓ Application received. We'll be in touch within 24 hours.</div>
       </form>
@@ -786,137 +493,57 @@
   </div>
 </div>
 
-<!-- ============================================================
-     LEGAL PAGE OVERLAY
-============================================================ -->
 <div class="page-overlay" id="pageOverlay" aria-hidden="true">
   <div class="page-inner">
-    <button class="page-back" type="button" data-close-overlay>
-      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back
-    </button>
-    <h1 class="page-title" id="pageTitle">Page</h1>
-    <p class="page-subtitle" id="pageSubtitle"></p>
-    <div class="page-content" id="pageContent"></div>
-    <p class="page-last-updated">Last updated: <span id="pageUpdated">—</span></p>
+    <button class="page-back" type="button" data-close-overlay><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back</button>
+    <h1 class="page-title" id="pageTitle">Page</h1><p class="page-subtitle" id="pageSubtitle"></p>
+    <div class="page-content" id="pageContent"></div><p class="page-last-updated">Last updated: <span id="pageUpdated">—</span></p>
   </div>
 </div>
 
-<!-- ============================================================
-     ADMIN PANEL
-============================================================ -->
 <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
   <div class="admin-inner">
     <button class="admin-close" type="button" data-admin-close aria-label="Close admin panel">&times;</button>
-
-    <!-- Login -->
     <div class="admin-login" id="adminLogin">
-      <div class="admin-login-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      </div>
-      <h1>Admin Access</h1>
-      <p>Enter your password to manage Bonta FX.</p>
+      <div class="admin-login-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <h1>Admin Access</h1><p>Enter your password to manage Bonta FX.</p>
       <form id="adminLoginForm">
         <div class="password-wrapper">
           <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" />
-          <button type="button" class="password-toggle" data-pw-toggle aria-label="Show password">
-            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>
-          </button>
+          <button type="button" class="password-toggle" data-pw-toggle aria-label="Show password"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg></button>
         </div>
         <div class="admin-login-error" id="adminError">Incorrect password. Try again.</div>
         <button type="submit" class="admin-btn admin-btn-primary" style="width:100%">Unlock Panel</button>
       </form>
     </div>
-
-    <!-- App -->
     <div id="adminApp" style="display:none">
       <div class="admin-header">
-        <div class="admin-brand">
-          <div class="admin-brand-mark">B</div>
-          <div>
-            <strong>Bonta FX — Admin</strong>
-            <small>Manage submissions, content &amp; settings</small>
-          </div>
-        </div>
-        <div class="admin-header-actions">
-          <button class="admin-btn admin-btn-ghost" type="button" id="adminExport">Export JSON</button>
-          <button class="admin-btn admin-btn-danger" type="button" id="adminLogout">Log out</button>
-          <button class="admin-close" type="button" data-admin-close aria-label="Close">&times;</button>
-        </div>
+        <div class="admin-brand"><div class="admin-brand-mark">B</div><div><strong>Bonta FX — Admin</strong><small>Manage submissions, content &amp; settings</small></div></div>
+        <div class="admin-header-actions"><button class="admin-btn admin-btn-ghost" type="button" id="adminExport">Export JSON</button><button class="admin-btn admin-btn-danger" type="button" id="adminLogout">Log out</button><button class="admin-close" type="button" data-admin-close aria-label="Close">&times;</button></div>
       </div>
-
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="subs">Submissions <span class="admin-badge" id="subsCount">0</span></button>
-        <button class="admin-tab" data-tab="content">Content</button>
-        <button class="admin-tab" data-tab="settings">Settings</button>
-      </div>
-
-      <!-- Submissions -->
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="subs">Submissions <span class="admin-badge" id="subsCount">0</span></button><button class="admin-tab" data-tab="content">Content</button><button class="admin-tab" data-tab="settings">Settings</button></div>
       <div class="admin-panel" data-panel="subs">
-        <div class="admin-sub-toolbar">
-          <span>Total submissions: <strong id="subsTotal">0</strong></span>
-          <div class="admin-sub-toolbar-actions">
-            <button class="admin-btn admin-btn-sm" type="button" id="adminRefresh">Refresh</button>
-            <button class="admin-btn admin-btn-sm admin-btn-danger" type="button" id="adminClearSubs">Clear All</button>
-          </div>
-        </div>
+        <div class="admin-sub-toolbar"><span>Total submissions: <strong id="subsTotal">0</strong></span><div class="admin-sub-toolbar-actions"><button class="admin-btn admin-btn-sm" type="button" id="adminRefresh">Refresh</button><button class="admin-btn admin-btn-sm admin-btn-danger" type="button" id="adminClearSubs">Clear All</button></div></div>
         <div class="admin-subs-list" id="adminSubsList"></div>
-        <div class="admin-empty" id="adminSubsEmpty">
-          <div class="admin-empty-icon">📭</div>
-          <h2>No submissions yet</h2>
-          <p>When a visitor completes the onboarding form, their details will appear here.</p>
-        </div>
+        <div class="admin-empty" id="adminSubsEmpty"><div class="admin-empty-icon">📭</div><h2>No submissions yet</h2><p>When a visitor completes the onboarding form, their details will appear here.</p></div>
       </div>
-
-      <!-- Content -->
       <div class="admin-panel" data-panel="content" style="display:none">
-        <div class="admin-info-banner">
-          <strong>Inline content editor.</strong> Changes are saved to this browser and applied instantly to the live page.
-        </div>
+        <div class="admin-info-banner"><strong>Inline content editor.</strong> Changes are saved to this browser and applied instantly to the live page.</div>
         <div class="admin-edit-list" id="adminEditList"></div>
-        <div class="admin-edit-footer">
-          <button class="admin-btn admin-btn-primary" type="button" id="adminSaveContent">Save Content</button>
-        </div>
+        <div class="admin-edit-footer"><button class="admin-btn admin-btn-primary" type="button" id="adminSaveContent">Save Content</button></div>
       </div>
-
-      <!-- Settings -->
       <div class="admin-panel" data-panel="settings" style="display:none">
-        <div class="admin-info-banner">
-          This panel is <em>client-side only</em>. For a production deployment, protect admin routes with real server-side authentication.
-        </div>
+        <div class="admin-info-banner">This panel is <em>client-side only</em>. For a production deployment, protect admin routes with real server-side authentication.</div>
         <div class="admin-settings">
-          <div class="admin-edit-row">
-            <label>Change Admin Password</label>
-            <div class="password-wrapper">
-              <input type="password" id="adminNewPw" placeholder="New password" />
-              <button type="button" class="password-toggle" data-pw-toggle aria-label="Show password">
-                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg>
-              </button>
-            </div>
-            <div class="admin-edit-actions">
-              <button class="admin-btn admin-btn-primary admin-btn-sm" type="button" id="adminSavePw">Update Password</button>
-            </div>
-          </div>
-          <div class="admin-edit-row">
-            <label>Brand</label>
-            <input type="text" value="Bonta FX" readonly />
-          </div>
+          <div class="admin-edit-row"><label>Change Admin Password</label><div class="password-wrapper"><input type="password" id="adminNewPw" placeholder="New password" /><button type="button" class="password-toggle" data-pw-toggle aria-label="Show password"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/></svg></button></div><div class="admin-edit-actions"><button class="admin-btn admin-btn-primary admin-btn-sm" type="button" id="adminSavePw">Update Password</button></div></div>
+          <div class="admin-edit-row"><label>Brand</label><input type="text" value="Bonta FX" readonly /></div>
         </div>
-
-        <div class="admin-danger-zone">
-          <h3>Danger Zone</h3>
-          <p>Reset all locally stored data — submissions, content edits and settings.</p>
-          <button class="admin-btn admin-btn-danger" type="button" id="adminReset">Reset Everything</button>
-        </div>
+        <div class="admin-danger-zone"><h3>Danger Zone</h3><p>Reset all locally stored data — submissions, content edits and settings.</p><button class="admin-btn admin-btn-danger" type="button" id="adminReset">Reset Everything</button></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================
-     SCRIPTS (Matches your folder structure)
-============================================================ -->
 <script src="js/config.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/nav.js"></script>
