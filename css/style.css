@@ -265,7 +265,29 @@ h3{font-size:1.15rem}
 .mini-stat b{display:block;font-family:var(--font-head);font-size:1.8rem;color:var(--accent)}
 .mini-stat small{color:var(--muted);font-size:.75rem;text-transform:uppercase;font-family:var(--font-mono)}
 
-/* 12. MARKET TABLE */
+/* 12. PRICING SECTION */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 40px; }
+.price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 24px; display: flex; flex-direction: column; transition: .3s; position: relative; }
+.price-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.price-card.featured { border-color: var(--accent); box-shadow: 0 10px 40px -10px rgba(var(--accent-rgb),.15); background: linear-gradient(180deg, var(--card), rgba(245,158,11,0.05)); }
+.featured-badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: .65rem; font-weight: 800; padding: 4px 12px; border-radius: 100px; letter-spacing: .1em; }
+.price-header { text-align: center; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.price-header h3 { font-size: 1.2rem; color: var(--txt); margin-bottom: 6px; }
+.price-header p { font-size: .85rem; color: var(--muted); }
+.price-body { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.price-row { display: flex; justify-content: space-between; align-items: center; font-size: .95rem; color: var(--muted); }
+.price-row b { color: var(--txt); font-family: var(--font-mono); font-size: 1.05rem; }
+
+.addons-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.addon-card { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px 24px; transition: .3s; }
+.addon-card:hover { border-color: var(--accent); }
+.addon-info h4 { font-size: 1.1rem; color: var(--txt); margin-bottom: 4px; }
+.addon-info p { font-size: .85rem; color: var(--muted); }
+.addon-price { text-align: right; display: flex; align-items: center; gap: 16px; }
+.addon-price b { font-family: var(--font-mono); font-size: 1.2rem; color: var(--accent); }
+.addon-price .btn { padding: 8px 16px; font-size: .85rem; }
+
+/* 13. MARKET TABLE */
 .table-wrap{border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--card);overflow-x:auto}
 .market-table{width:100%;border-collapse:collapse;min-width:760px}
 .market-table thead th{text-align:left;padding:16px 24px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);font-weight:700;background:var(--soft-bg);border-bottom:1px solid var(--line)}
@@ -293,7 +315,7 @@ h3{font-size:1.15rem}
 .market-live i{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent);animation:pulse 1.5s infinite}
 .market-meta{display:flex;justify-content:space-between;margin-bottom:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
 
-/* 13. TOOLS */
+/* 14. TOOLS */
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .tool-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
 .tool-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
@@ -498,10 +520,12 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;margin-top:100px;backgr
   .foot-grid{grid-template-columns:1fr 1fr}
   .nav-links,.nav-admin-btn{display:none}
   .burger{display:block}
+  .addons-wrap{grid-template-columns:1fr}
 }
 @media (max-width:900px){
   .tools-grid{grid-template-columns:1fr}
   .hero-single p.lead{font-size:1rem}
+  .pricing-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .section{padding:60px 0}
