@@ -1,10 +1,10 @@
 /* ============================================================
-   BONTA FX — Combined Application Logic (Final & Fixed)
+   BONTA FX — Cyber Terminal Logic
 ============================================================ */
 
 // 1. CONFIG & HELPERS
 const PFX = 'bontafx_';
-const WA_NUMBER = '254792568714'; // UPDATED WHATSAPP NUMBER
+const WA_NUMBER = '254792568714';
 const TG_LINK = 'https://t.me/bontafx';
 const EMAIL = 'support@bontafx.com';
 const DEFAULT_ADMIN = 'bonta2024';
@@ -28,7 +28,7 @@ function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   LS.set('theme', t);
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'dark' ? '#04091a' : '#f4f7fc');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#06080F' : '#F0F4F8');
   renderTicker();
 }
 
@@ -106,12 +106,62 @@ function initNav() {
   }
 }
 
-// 4. UI (Preloader, Reveal, FAQ, Slider, Passwords, Esc)
+// 4. CYBER PRELOADER & UI
 function initPreloader() {
   var p = document.getElementById('preloader');
-  function hide() { if (p) { p.classList.add('hide'); setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 800); } }
-  window.addEventListener('load', function () { setTimeout(hide, 800); });
-  setTimeout(hide, 1500); 
+  var percentEl = document.getElementById('loadPercent');
+  var statusEl = document.getElementById('cyberStatus');
+  
+  if (!p || !percentEl) {
+    if(p) p.classList.add('hide');
+    return;
+  }
+
+  var progress = 0;
+  var messages = [
+    "INITIALIZING...",
+    "ESTABLISHING SECURE LINK...",
+    "DECRYPTING MARKET DATA...",
+    "SYNCHRONIZING ASSETS...",
+    "TERMINAL READY."
+  ];
+  var msgIndex = 0;
+  
+  // Typewriter effect
+  function typeMessage() {
+    if (msgIndex >= messages.length) return;
+    var msg = messages[msgIndex];
+    var i = 0;
+    statusEl.textContent = "";
+    
+    var typing = setInterval(function() {
+      statusEl.textContent += msg.charAt(i);
+      i++;
+      if (i >= msg.length) {
+        clearInterval(typing);
+        msgIndex++;
+        if (msgIndex < messages.length) {
+          setTimeout(typeMessage, 300);
+        }
+      }
+    }, 30);
+  }
+  
+  typeMessage();
+
+  // Counter animation
+  var counter = setInterval(function() {
+    progress += Math.floor(Math.random() * 8) + 2;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(counter);
+      setTimeout(function() {
+        p.classList.add('hide');
+        setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 600);
+      }, 500); // Slight pause at 100% before hiding
+    }
+    percentEl.textContent = progress;
+  }, 40);
 }
 
 function initReveal() {
@@ -258,7 +308,7 @@ function drawSpark(cv, hist, up) {
     var x = pad + (i / (hist.length - 1)) * (w - pad * 2), y = h - pad - ((hist[i] - min) / range) * (h - pad * 2);
     if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
   }
-  ctx.strokeStyle = up ? '#22c55e' : '#f43f5e'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.strokeStyle = up ? '#00F5A0' : '#FF3366'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
 }
 
 // 6. MARKET
@@ -285,7 +335,7 @@ function buildMarket() {
       var hist = []; for (var k = 0; k < 30; k++) hist.push(m.p * (1 + (Math.random() - 0.5) * 0.003));
       state.hist[m.sym] = hist;
       var tr = document.createElement('tr'); tr.dataset.sym = m.sym;
-      tr.innerHTML = '<td><div class="sym-cell"><span class="sym-ico">' + m.icon + '</span><div><div class="sym-name">' + m.sym + ' <svg class="row-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="sym-desc">' + m.name + ' · ' + m.desc + '</div></div></div></td><td class="price-cell" data-bid>—</td><td class="price-cell" data-ask>—</td><td class="change-cell flat" data-chg>—</td><td class="spread-cell" data-spr>—</td><td class="trend-cell"><canvas class="spark-canvas" width="220" height="68" data-spark></canvas></td>';
+      tr.innerHTML = '<td><div class="sym-cell"><span class="sym-ico">' + m.icon + '</span><div><div class="sym-name">' + m.sym + '</div><div class="sym-desc">' + m.name + '</div></div></div></td><td class="price-cell" data-bid>—</td><td class="price-cell" data-ask>—</td><td class="change-cell flat" data-chg>—</td><td class="spread-cell" data-spr>—</td><td class="trend-cell"><canvas class="spark-canvas" width="220" height="68" data-spark></canvas></td>';
       body.appendChild(tr);
       state.el[m.sym] = { bid: tr.querySelector('[data-bid]'), ask: tr.querySelector('[data-ask]'), chg: tr.querySelector('[data-chg]'), spr: tr.querySelector('[data-spr]'), cv: tr.querySelector('[data-spark]') };
     })(MARKETS[i]);
@@ -370,8 +420,8 @@ function initCalculator() {
 
 // 8. PAGES & SERVICES
 var SERVICES = {
-  signals: { title: 'Premium Trading Signals', sub: 'Real-time entries, exits and full trade rationale.', cta: 'Get Signals', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get</h2><ul><li>15–20 high-quality signals per week on Professional</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap with win-rate transparency</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
-  copy: { title: 'Copy Trading', sub: 'Mirror verified traders automatically, at your chosen risk level.', cta: 'Start Copy Trading', html: '<p>Copy trading lets you allocate capital to a verified strategy and have every trade mirrored on your own account automatically.</p><h2>Why copy trade with Bonta FX?</h2><ul><li>Verified, audited track records — no screenshots</li><li>Risk presets: conservative, balanced or aggressive</li><li>Full control — stop copying or change allocation any time</li><li>Your funds stay in your own broker account</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day.</p>' },
+  signals: { title: 'Premium Trading Signals', sub: 'Real-time entries, exits and full trade rationale.', cta: 'Initialize Protocol', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get</h2><ul><li>15–20 high-quality signals per week on Professional</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap with win-rate transparency</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
+  copy: { title: 'Copy Trading', sub: 'Mirror verified traders automatically, at your chosen risk level.', cta: 'Initialize Protocol', html: '<p>Copy trading lets you allocate capital to a verified strategy and have every trade mirrored on your own account automatically.</p><h2>Why copy trade with Bonta FX?</h2><ul><li>Verified, audited track records — no screenshots</li><li>Risk presets: conservative, balanced or aggressive</li><li>Full control — stop copying or change allocation any time</li><li>Your funds stay in your own broker account</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day.</p>' },
   management: { title: 'Account Management', sub: 'Professional portfolio management with disciplined risk models.', cta: 'Apply for Management', html: '<p>Our desk manages your account using a documented, rules-based approach built around capital preservation first.</p><h2>How it works</h2><ul><li>Discovery call to map your goals, risk tolerance and timeline</li><li>Written mandate covering max drawdown and target return</li><li>Active management with weekly reporting</li><li>Performance fee only on new high-water marks</li></ul><p>Account management is available to qualifying accounts only. Submit your details and we will schedule a suitability call.</p>' },
   education: { title: 'Education & Mentorship', sub: 'From fundamentals to advanced price-action mastery.', cta: 'Start Learning', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Curriculum</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&amp;A</li><li>One-on-one mentorship on VIP Elite</li></ul><p>Every module includes homework and a review so the concepts stick.</p>' },
   funded: { title: 'Funded Challenges', sub: 'Prove your skill and trade a funded account with up to 90% profit split.', cta: 'Take the Challenge', html: '<p>Pass a structured evaluation and trade firm capital — without risking your own.</p><h2>Evaluation structure</h2><ul><li>Phase 1: profit target with a defined max drawdown</li><li>Phase 2: consistency and risk discipline check</li><li>Funded phase: up to 90% profit split</li><li>Scaling plan as your account grows</li></ul><p>We also include risk training so you approach the challenge with a plan, not a gamble.</p>' },
