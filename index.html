@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=13" />
+<link rel="stylesheet" href="css/style.css?v=14" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='20' fill='%230B1120'/%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23F59E0B' stroke-width='1.8'/%3E%3Cpath d='M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38' fill='none' stroke='%23F59E0B' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -68,6 +68,7 @@
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
       <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
       <a href="#markets">Markets</a>
       <a href="#tools">Tools</a>
       <a href="#faq">FAQ</a>
@@ -94,6 +95,7 @@
   <a href="#home">Home</a>
   <a href="#about">About</a>
   <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
   <a href="#markets">Markets</a>
   <a href="#tools">Tools</a>
   <a href="#testimonials">Reviews</a>
@@ -125,7 +127,7 @@
       <p class="lead">BONTA FX gives you institutional-grade tools, real-time market intelligence and expert-guided strategies — so you can trade the world's markets with absolute precision.</p>
       <div class="hero-actions">
         <a href="#tools" class="btn btn-gold">Try Free Tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#services" class="btn btn-ghost">Explore Services</a>
+        <a href="#pricing" class="btn btn-ghost">View Pricing</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><b data-count="12500" data-suffix="+">0</b><small>Active Traders</small></div>
@@ -176,49 +178,137 @@
       <p>A complete ecosystem of trading services designed for beginners and professionals alike. Click any service to learn more.</p>
     </div>
     <div class="grid-3">
+      <article class="card" data-service="smc" data-reveal>
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+        <h3>SMC Scanner</h3>
+        <p>Advanced Smart Money Concepts indicator that automatically spots order blocks, fair value gaps, and liquidity sweeps on your charts.</p>
+        <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </article>
+      <article class="card" data-service="ea" data-reveal>
+        <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Bonta EA</h3>
+        <p>A powerful, fully automated MT4/MT5 Expert Advisor built to execute trades based on institutional algorithms with zero emotion.</p>
+        <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </article>
       <article class="card" data-service="signals" data-reveal>
         <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h7v7"/></svg></div>
-        <h3>Premium Trading Signals</h3>
+        <h3>Trading Signals</h3>
         <p>Precision entries and exits delivered in real time across forex, indices, commodities and crypto — complete with stop-loss and take-profit levels.</p>
         <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </article>
       <article class="card" data-service="copy" data-reveal>
         <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
         <h3>Copy Trading</h3>
-        <p>Mirror the trades of verified, consistently profitable traders automatically. Choose your risk level and let the system handle execution.</p>
+        <p>Mirror the trades of verified, consistently profitable traders automatically. We offer a 50/50 profit split on all accounts.</p>
         <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </article>
       <article class="card" data-service="management" data-reveal>
         <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M2 13h20"/></svg></div>
         <h3>Account Management</h3>
-        <p>Let our professional desk manage your portfolio with disciplined risk models and a documented, performance-driven approach.</p>
+        <p>Let our professional desk manage your portfolio with disciplined risk models. We offer tiered accounts from $1,000 up to $15,000.</p>
         <button class="card-cta submit" type="button">Get Started <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </article>
       <article class="card" data-service="education" data-reveal>
         <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
-        <h3>Education &amp; Mentorship</h3>
-        <p>Structured courses, live webinars and one-on-one mentorship that take you from fundamentals to advanced price-action mastery.</p>
-        <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </article>
-      <article class="card" data-service="funded" data-reveal>
-        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-        <h3>Funded Challenges</h3>
-        <p>Prove your skill, pass our evaluation and trade a funded account with profit splits up to 90% — without risking your own capital.</p>
-        <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </article>
-      <article class="card" data-service="risk" data-reveal>
-        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Risk Management</h3>
-        <p>Position-size calculators, drawdown alerts and portfolio heat maps that keep your capital protected in every market condition.</p>
-        <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </article>
-      <article class="card" data-service="straddle" data-reveal>
-        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/><path d="M7 7l10 10"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>Straddle EA</h3>
-        <p>An automated MT4/MT5 Expert Advisor that places simultaneous buy and sell orders around key price levels — capturing breakouts in either direction, hands-free.</p>
+        <h3>Education & Mentorship</h3>
+        <p>Structured courses and one-on-one mentorship that take you from fundamentals to advanced price-action mastery. Online and physical classes available.</p>
         <button class="card-cta pay" type="button">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">PRICING & PACKAGES</span>
+      <h2>Simple Pricing, <span class="grad-gold">Serious Results</span></h2>
+      <p>Transparent pricing for every level of trader. No hidden fees. Upgrade or cancel anytime.</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <!-- Signals -->
+      <div class="price-card" data-reveal>
+        <div class="price-header">
+          <h3>Signals</h3>
+          <p>Real-time market alerts</p>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><span>Monthly</span><b>$60</b></div>
+          <div class="price-row"><span>Yearly</span><b>$150</b></div>
+        </div>
+        <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to subscribe to Signals.">Choose Plan</a>
+      </div>
+
+      <!-- Copy Trading -->
+      <div class="price-card featured" data-reveal>
+        <div class="featured-badge">POPULAR</div>
+        <div class="price-header">
+          <h3>Copy Trading</h3>
+          <p>Mirror professional traders</p>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><span>Linking Fee</span><b>$50</b></div>
+          <div class="price-row"><span>Deposit Range</span><b>$50 - $1k</b></div>
+          <div class="price-row"><span>Profit Split</span><b>50 / 50</b></div>
+        </div>
+        <a href="#" class="btn btn-gold btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to start Copy Trading.">Start Copying</a>
+      </div>
+
+      <!-- Account Management -->
+      <div class="price-card" data-reveal>
+        <div class="price-header">
+          <h3>Account Mgmt</h3>
+          <p>Tiered portfolio handling</p>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><span>Tier 1</span><b>$1k - $4k</b></div>
+          <div class="price-row"><span>Tier 2</span><b>$2k - $6k</b></div>
+          <div class="price-row"><span>Tier 3</span><b>$3k - $9k</b></div>
+          <div class="price-row"><span>Tier 4</span><b>$5k - $15k</b></div>
+        </div>
+        <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'm interested in Account Management.">Apply Now</a>
+      </div>
+
+      <!-- Education -->
+      <div class="price-card" data-reveal>
+        <div class="price-header">
+          <h3>Education</h3>
+          <p>Master the markets</p>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><span>Online Classes</span><b>$300</b></div>
+          <div class="price-row"><span>Physical Classes</span><b>$400</b></div>
+        </div>
+        <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to join the mentorship program.">Join Class</a>
+      </div>
+    </div>
+
+    <!-- Software Add-ons -->
+    <div class="addons-wrap" data-reveal>
+      <div class="addon-card">
+        <div class="addon-info">
+          <h4>SMC Scanner</h4>
+          <p>Smart Money Concepts indicator for MT4/MT5.</p>
+        </div>
+        <div class="addon-price">
+          <b>$150</b>
+          <a href="#" class="btn btn-gold" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to buy the SMC Scanner.">Buy</a>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-info">
+          <h4>Bonta EA</h4>
+          <p>Fully automated trading robot.</p>
+        </div>
+        <div class="addon-price">
+          <b>$300</b>
+          <a href="#" class="btn btn-gold" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to buy the Bonta EA.">Buy</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -311,7 +401,7 @@
           <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>The signals are genuinely well-researched, not random alerts. My win rate improved noticeably within two months of joining Bonta FX.</p><div class="who"><div class="avatar">DM</div><div><b>Daniel M.</b><small>Retail Trader · Nairobi</small></div></div></div>
           <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>What sold me was the mentorship. Having someone review my charts and correct my risk habits changed everything about how I trade.</p><div class="who"><div class="avatar">SA</div><div><b>Sofia A.</b><small>Part-time Trader · London</small></div></div></div>
           <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>Execution is fast, spreads are tight and support actually replies. After three years with other brokers, this is a breath of fresh air.</p><div class="who"><div class="avatar">JK</div><div><b>James K.</b><small>Swing Trader · Cape Town</small></div></div></div>
-          <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>The Straddle EA alone paid for my subscription in the first week. Clean logic, tight risk controls, and it just works.</p><div class="who"><div class="avatar">RN</div><div><b>Rachel N.</b><small>EA Trader · Dubai</small></div></div></div>
+          <div class="slide"><div class="quote-mark">"</div><div class="stars">★★★★★</div><p>The SMC Scanner alone paid for my subscription in the first week. Clean logic, tight risk controls, and it just works.</p><div class="who"><div class="avatar">RN</div><div><b>Rachel N.</b><small>EA Trader · Dubai</small></div></div></div>
         </div>
       </div>
       <div class="slider-nav" id="sliderNav"></div>
@@ -328,12 +418,12 @@
       <p>Everything you need to know before you start trading with Bonta FX.</p>
     </div>
     <div class="faq" id="faqList">
-      <div class="faq-item"><button class="faq-q" type="button">How do I start with Bonta FX? <i>+</i></button><div class="faq-a"><p>Pick a plan, complete the short onboarding form, and you'll receive access to your signals dashboard, the community chat and your onboarding call within 24 hours.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">How do I start with Bonta FX? <i>+</i></button><div class="faq-a"><p>Pick a plan, complete the short onboarding form, and you'll receive access to your dashboard, the community chat and your onboarding call within 24 hours.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">Do I need my own broker account? <i>+</i></button><div class="faq-a"><p>Yes. Bonta FX is a research, signals and mentorship service — not a broker. You trade through your own MT4/MT5 broker, which means your funds always stay in your control.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">How much capital do I need to begin? <i>+</i></button><div class="faq-a"><p>You can start with as little as $100 on a micro account. Our lot-size calculator is designed to keep your risk at 1–2% per trade regardless of account size.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">Are the signals suitable for beginners? <i>+</i></button><div class="faq-a"><p>Absolutely. Every signal includes the entry, stop-loss, take-profit and a short written rationale, so you learn the "why" behind each trade instead of just copying it.</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">Can I cancel my subscription anytime? <i>+</i></button><div class="faq-a"><p>Yes — all plans are month-to-month with no lock-in contract. Cancel before your next billing date and you won't be charged again.</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">How do I get support? <i>+</i></button><div class="faq-a"><p>Reach us on WhatsApp or Telegram any time. Professional and VIP members get priority routing, and VIP Elite members have a dedicated account manager.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">How do I get support? <i>+</i></button><div class="faq-a"><p>Reach us on WhatsApp or Telegram any time. VIP members get priority routing and a dedicated account manager.</p></div></div>
     </div>
   </div>
 </section>
@@ -378,8 +468,8 @@
           <a href="#" data-action="email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.5l8 5 8-5V6H4zm16 12V8.9l-8 5-8-5V18h16z"/></svg></a>
         </div>
       </div>
-      <div class="foot-col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div class="foot-col"><h4>Services</h4><ul><li><a href="#" data-service-link="signals">Trading Signals</a></li><li><a href="#" data-service-link="copy">Copy Trading</a></li><li><a href="#" data-service-link="management">Account Management</a></li><li><a href="#" data-service-link="education">Mentorship</a></li><li><a href="#" data-service-link="straddle">Straddle EA</a></li></ul></div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="foot-col"><h4>Services</h4><ul><li><a href="#" data-service-link="smc">SMC Scanner</a></li><li><a href="#" data-service-link="ea">Bonta EA</a></li><li><a href="#" data-service-link="signals">Signals</a></li><li><a href="#" data-service-link="copy">Copy Trading</a></li><li><a href="#" data-service-link="management">Account Management</a></li></ul></div>
       <div class="foot-col"><h4>Legal</h4><ul><li><a href="#" data-page="privacy">Privacy Policy</a></li><li><a href="#" data-page="terms">Terms of Service</a></li><li><a href="#" data-page="risk">Risk Disclosure</a></li><li><a href="#" data-page="cookies">Cookie Policy</a></li><li><a href="#" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to get in touch.">Contact Us</a></li></ul></div>
     </div>
     <div class="risk"><strong>Risk Warning:</strong> Trading foreign exchange, CFDs and cryptocurrencies on margin carries a high level of risk and may not be suitable for all investors. Past performance is not indicative of future results. You could sustain a loss of some or all of your invested capital. Never trade with money you cannot afford to lose. Bonta FX provides educational content, market analysis and signal services only — we are not a broker and do not hold client funds.</div>
@@ -417,8 +507,27 @@
           <div class="form-field"><label for="coCountry">Country</label><select id="coCountry" name="country" required><option value="">Select country</option><option>Kenya</option><option>Nigeria</option><option>South Africa</option><option>Ghana</option><option>Uganda</option><option>Tanzania</option><option>United Kingdom</option><option>United States</option><option>United Arab Emirates</option><option>Other</option></select></div>
         </div>
         <div class="form-row-2">
-          <div class="form-field"><label for="coService">Service</label><select id="coService" name="service" required><option value="signals">Premium Trading Signals</option><option value="copy">Copy Trading</option><option value="management">Account Management</option><option value="education">Education &amp; Mentorship</option><option value="funded">Funded Challenges</option><option value="risk">Risk Management Tools</option><option value="straddle">Straddle EA</option></select></div>
-          <div class="form-field"><label for="coPlan">Plan</label><select id="coPlan" name="plan" required><option value="Starter">Starter — $49/mo</option><option value="Professional" selected>Professional — $129/mo</option><option value="VIP Elite">VIP Elite — $299/mo</option></select></div>
+          <div class="form-field">
+            <label for="coService">Service</label>
+            <select id="coService" name="service" required>
+              <option value="smc">SMC Scanner</option>
+              <option value="ea">Bonta EA</option>
+              <option value="signals">Trading Signals</option>
+              <option value="copy">Copy Trading</option>
+              <option value="management">Account Management</option>
+              <option value="education">Education & Mentorship</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="coPlan">Plan</label>
+            <select id="coPlan" name="plan" required>
+              <option value="Standard">Standard</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Yearly">Yearly</option>
+              <option value="Online Class">Online Class ($300)</option>
+              <option value="Physical Class">Physical Class ($400)</option>
+            </select>
+          </div>
         </div>
         <div class="form-divider"><span>Optional — MT4 / MT5 Details</span></div>
         <div class="form-row-2">
@@ -491,6 +600,6 @@
   </div>
 </div>
 
-<script src="js/app.js?v=13"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>
