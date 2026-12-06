@@ -44,7 +44,7 @@
   --txt: #0F172A;
   --muted: #64748B;
   
-  --accent: #D97706;
+  --accent: #D97706; /* Darker Gold for light mode */
   --accent-2: #2563EB;
   --accent-rgb: 217, 119, 6;
   --accent-2-rgb: 37, 99, 235;
@@ -156,7 +156,7 @@ h3{font-size:1.15rem}
 .logo-text{display:flex;flex-direction:column;line-height:1}
 .logo-text b{font-size:1.25rem;font-weight:800;letter-spacing:.02em}
 .logo-text b .fx{color:var(--accent)}
-.logo-text small{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:.2em;margin-top:4px}
+.logo-text small{font-family:var(--font-main);font-size:.55rem;color:var(--muted);letter-spacing:.05em;margin-top:4px;text-transform:none;}
 
 #progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:1200;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 
