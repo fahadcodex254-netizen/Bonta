@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=14" />
+<link rel="stylesheet" href="css/style.css?v=15" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='20' fill='%230B1120'/%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23F59E0B' stroke-width='1.8'/%3E%3Cpath d='M38 26 V94 M38 26 H58 a16 16 0 0 1 0 32 H38 M38 58 H62 a18 18 0 0 1 0 36 H38' fill='none' stroke='%23F59E0B' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -130,7 +130,7 @@
         <a href="#pricing" class="btn btn-ghost">View Pricing</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><b data-count="12500" data-suffix="+">0</b><small>Active Traders</small></div>
+        <div class="stat"><b data-count="5000" data-suffix="+">0</b><small>Active Traders</small></div>
         <div class="stat"><b data-count="98" data-suffix="%">0</b><small>Payout Rate</small></div>
         <div class="stat"><b data-count="24" data-suffix="/7">0</b><small>Market Access</small></div>
       </div>
@@ -153,7 +153,8 @@
   <div class="container">
     <div class="about-single" data-reveal="left">
       <span class="eyebrow">ABOUT BONTA FX</span>
-      <h2>Built For Traders Who <span class="grad-gold">Refuse To Settle</span></h2>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 8px;">Follow Who Know Road</h2>
+      <p style="color:var(--accent); font-family:var(--font-head); font-size:1.5rem; font-weight:700; margin-bottom:18px;">Trade Smarter</p>
       <p>BONTA FX was founded on a simple belief: world-class trading tools shouldn't be reserved for institutions. We combine deep market research, transparent execution and hands-on mentorship to give every trader a genuine edge.</p>
       <ul class="about-list">
         <li><span class="check">✓</span><span><strong>Transparent Pricing</strong> — no hidden spreads, no surprise fees. Ever.</span></li>
@@ -162,7 +163,7 @@
         <li><span class="check">✓</span><span><strong>Risk First</strong> — capital protection built into every strategy we teach.</span></li>
       </ul>
       <div class="mini-stats">
-        <div class="mini-stat"><b data-count="8" data-suffix="+">0</b><small>Years Experience</small></div>
+        <div class="mini-stat"><b data-count="4" data-suffix="+">0</b><small>Years Experience</small></div>
         <div class="mini-stat"><b data-count="120" data-suffix="+">0</b><small>Global Markets</small></div>
       </div>
     </div>
@@ -224,26 +225,25 @@
     <div class="section-head center" data-reveal>
       <span class="eyebrow">PRICING & PACKAGES</span>
       <h2>Simple Pricing, <span class="grad-gold">Serious Results</span></h2>
-      <p>Transparent pricing for every level of trader. No hidden fees. Upgrade or cancel anytime.</p>
+      <p>Transparent pricing for every level of trader. No hidden fees. Click a package to choose your options.</p>
     </div>
     
     <div class="pricing-grid">
       <!-- Signals -->
-      <div class="price-card" data-reveal>
+      <div class="price-card" onclick="openPlanDetails('signals')" data-reveal>
         <div class="price-header">
-          <h3>Signals</h3>
+          <h3>Trading Signals</h3>
           <p>Real-time market alerts</p>
         </div>
         <div class="price-body">
           <div class="price-row"><span>Monthly</span><b>$60</b></div>
           <div class="price-row"><span>Yearly</span><b>$150</b></div>
         </div>
-        <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to subscribe to Signals.">Choose Plan</a>
+        <button class="btn btn-ghost btn-block">View Options</button>
       </div>
 
       <!-- Copy Trading -->
-      <div class="price-card featured" data-reveal>
-        <div class="featured-badge">POPULAR</div>
+      <div class="price-card" onclick="openPlanDetails('copy')" data-reveal>
         <div class="price-header">
           <h3>Copy Trading</h3>
           <p>Mirror professional traders</p>
@@ -253,13 +253,13 @@
           <div class="price-row"><span>Deposit Range</span><b>$50 - $1k</b></div>
           <div class="price-row"><span>Profit Split</span><b>50 / 50</b></div>
         </div>
-        <a href="#" class="btn btn-gold btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to start Copy Trading.">Start Copying</a>
+        <button class="btn btn-ghost btn-block">View Options</button>
       </div>
 
       <!-- Account Management -->
-      <div class="price-card" data-reveal>
+      <div class="price-card" onclick="openPlanDetails('management')" data-reveal>
         <div class="price-header">
-          <h3>Account Mgmt</h3>
+          <h3>Account Management</h3>
           <p>Tiered portfolio handling</p>
         </div>
         <div class="price-body">
@@ -268,20 +268,33 @@
           <div class="price-row"><span>Tier 3</span><b>$3k - $9k</b></div>
           <div class="price-row"><span>Tier 4</span><b>$5k - $15k</b></div>
         </div>
-        <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'm interested in Account Management.">Apply Now</a>
+        <button class="btn btn-ghost btn-block">View Options</button>
+      </div>
+
+      <!-- Prop-Firm Management -->
+      <div class="price-card" onclick="openPlanDetails('propfirm')" data-reveal>
+        <div class="price-header">
+          <h3>Prop-Firm Management</h3>
+          <p>Pass challenges & get funded</p>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><span>Challenge Size</span><b>$50K - $200K</b></div>
+          <div class="price-row"><span>Profit Split</span><b>50 / 50</b></div>
+        </div>
+        <button class="btn btn-ghost btn-block">View Options</button>
       </div>
 
       <!-- Education -->
-      <div class="price-card" data-reveal>
+      <div class="price-card" onclick="openPlanDetails('education')" data-reveal>
         <div class="price-header">
-          <h3>Education</h3>
+          <h3>Education & Mentorship</h3>
           <p>Master the markets</p>
         </div>
         <div class="price-body">
           <div class="price-row"><span>Online Classes</span><b>$300</b></div>
           <div class="price-row"><span>Physical Classes</span><b>$400</b></div>
         </div>
-        <a href="#" class="btn btn-ghost btn-block" data-action="whatsapp" data-message="Hi Bonta FX, I'd like to join the mentorship program.">Join Class</a>
+        <button class="btn btn-ghost btn-block">View Options</button>
       </div>
     </div>
 
@@ -491,12 +504,30 @@
   </div>
 </div>
 
+<!-- NEW PRICING DETAILS OVERLAY -->
+<div class="page-overlay" id="pricingOverlay" aria-hidden="true">
+  <div class="page-inner">
+    <button class="page-back" type="button" data-close-overlay><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Go Back</button>
+    <h1 class="page-title" id="planTitle">Plan Details</h1>
+    <p class="page-subtitle" id="planSubtitle"></p>
+    <div class="page-content" id="planContent"></div>
+    
+    <div class="plan-options" id="planOptions">
+      <!-- Radio buttons injected via JS -->
+    </div>
+    
+    <div style="margin-top:34px;">
+      <button class="btn btn-gold btn-block" id="planProceedBtn" style="width:100%; padding:16px; font-size:1.1rem;">Proceed to Payment</button>
+    </div>
+  </div>
+</div>
+
 <div class="page-overlay" id="checkoutOverlay" aria-hidden="true">
   <div class="page-inner">
     <button class="page-back" type="button" data-close-overlay><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Go Back</button>
     <div class="form-card">
-      <h1>Get Started</h1>
-      <p class="form-sub">Fill in your details and our team will reach out within 24 hours to activate your access. Need help? <a href="#" data-action="whatsapp" data-message="Hi Bonta FX, I need help with onboarding.">Message us on WhatsApp</a>.</p>
+      <h1>Complete Your Payment</h1>
+      <p class="form-sub">Fill in your details below. Our team will reach out within 24 hours to finalize your payment and activate your access. Need help? <a href="#" data-action="whatsapp" data-message="Hi Bonta FX, I need help with onboarding.">Message us on WhatsApp</a>.</p>
       <form id="checkoutForm" novalidate>
         <div class="form-row-2">
           <div class="form-field"><label for="coName">Full Name</label><input type="text" id="coName" name="name" placeholder="John Doe" required /></div>
@@ -508,24 +539,15 @@
         </div>
         <div class="form-row-2">
           <div class="form-field">
-            <label for="coService">Service</label>
-            <select id="coService" name="service" required>
-              <option value="smc">SMC Scanner</option>
-              <option value="ea">Bonta EA</option>
-              <option value="signals">Trading Signals</option>
-              <option value="copy">Copy Trading</option>
-              <option value="management">Account Management</option>
-              <option value="education">Education & Mentorship</option>
+            <label for="coService">Selected Service</label>
+            <select id="coService" name="service" required readonly>
+              <!-- Injected via JS -->
             </select>
           </div>
           <div class="form-field">
-            <label for="coPlan">Plan</label>
-            <select id="coPlan" name="plan" required>
-              <option value="Standard">Standard</option>
-              <option value="Monthly">Monthly</option>
-              <option value="Yearly">Yearly</option>
-              <option value="Online Class">Online Class ($300)</option>
-              <option value="Physical Class">Physical Class ($400)</option>
+            <label for="coPlan">Selected Option</label>
+            <select id="coPlan" name="plan" required readonly>
+              <!-- Injected via JS -->
             </select>
           </div>
         </div>
@@ -542,8 +564,8 @@
         </div>
         <div class="form-field"><label for="coNotes">Notes <span class="optional">(optional)</span></label><textarea id="coNotes" name="notes" placeholder="Your experience level, account size, goals…"></textarea></div>
         <div class="form-checkbox"><input type="checkbox" id="coTerms" name="terms" required /><label for="coTerms">I accept the <a href="#" data-page="terms">Terms of Service</a> and <a href="#" data-page="risk">Risk Disclosure</a>.</label></div>
-        <button type="submit" class="form-submit" id="checkoutSubmit">Submit Application</button>
-        <div class="form-success" id="checkoutSuccess">✓ Application received. We'll be in touch within 24 hours.</div>
+        <button type="submit" class="form-submit" id="checkoutSubmit">Confirm & Pay</button>
+        <div class="form-success" id="checkoutSuccess">✓ Application received. Check WhatsApp for payment instructions.</div>
       </form>
     </div>
   </div>
@@ -600,6 +622,6 @@
   </div>
 </div>
 
-<script src="js/app.js?v=14"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>
