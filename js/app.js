@@ -1,5 +1,5 @@
 /* ============================================================
-   BONTA FX — Application Logic
+   BONTA FX — Application Logic (Real Live Data)
 ============================================================ */
 
 // 1. CONFIG & HELPERS
@@ -112,51 +112,30 @@ function initPreloader() {
   var percentEl = document.getElementById('loadPercent');
   var statusEl = document.getElementById('cyberStatus');
   
-  if (!p || !percentEl) {
-    if(p) p.classList.add('hide');
-    return;
-  }
+  if (!p || !percentEl) { if(p) p.classList.add('hide'); return; }
 
   var progress = 0;
-  var messages = [
-    "Connecting...",
-    "Loading Market Data...",
-    "Securing Connection...",
-    "Almost Ready...",
-    "Welcome to Bonta FX."
-  ];
+  var messages = ["Connecting...", "Loading Market Data...", "Securing Connection...", "Almost Ready...", "Welcome to Bonta FX."];
   var msgIndex = 0;
   
   function typeMessage() {
     if (msgIndex >= messages.length) return;
-    var msg = messages[msgIndex];
-    var i = 0;
-    statusEl.textContent = "";
-    
+    var msg = messages[msgIndex]; var i = 0; statusEl.textContent = "";
     var typing = setInterval(function() {
-      statusEl.textContent += msg.charAt(i);
-      i++;
+      statusEl.textContent += msg.charAt(i); i++;
       if (i >= msg.length) {
-        clearInterval(typing);
-        msgIndex++;
-        if (msgIndex < messages.length) {
-          setTimeout(typeMessage, 300);
-        }
+        clearInterval(typing); msgIndex++;
+        if (msgIndex < messages.length) setTimeout(typeMessage, 300);
       }
     }, 30);
   }
-  
   typeMessage();
 
   var counter = setInterval(function() {
     progress += Math.floor(Math.random() * 8) + 2;
     if (progress >= 100) {
-      progress = 100;
-      clearInterval(counter);
-      setTimeout(function() {
-        p.classList.add('hide');
-        setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 600);
-      }, 500); 
+      progress = 100; clearInterval(counter);
+      setTimeout(function() { p.classList.add('hide'); setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 600); }, 500); 
     }
     percentEl.textContent = progress;
   }, 40);
@@ -309,29 +288,33 @@ function drawSpark(cv, hist, up) {
   ctx.strokeStyle = up ? '#10B981' : '#EF4444'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
 }
 
-// 6. MARKET
+// 6. REAL MARKET DATA
 var MARKETS = [
-  { sym: 'EURUSD', name: 'Euro / US Dollar', desc: 'Major FX', icon: 'EU', p: 1.0875, pip: 0.0001, dec: 5, spread: 0.8, tv: 'FX:EURUSD' },
-  { sym: 'GBPUSD', name: 'British Pound / US Dollar', desc: 'Major FX', icon: 'GB', p: 1.2742, pip: 0.0001, dec: 5, spread: 0.9, tv: 'FX:GBPUSD' },
-  { sym: 'USDJPY', name: 'US Dollar / Japanese Yen', desc: 'Major FX', icon: 'JP', p: 156.42, pip: 0.01, dec: 3, spread: 1.1, tv: 'FX:USDJPY' },
-  { sym: 'AUDUSD', name: 'Australian Dollar / US Dollar', desc: 'Major FX', icon: 'AU', p: 0.6632, pip: 0.0001, dec: 5, spread: 1.0, tv: 'FX:AUDUSD' },
-  { sym: 'USDCAD', name: 'US Dollar / Canadian Dollar', desc: 'Major FX', icon: 'CA', p: 1.3654, pip: 0.0001, dec: 5, spread: 1.2, tv: 'FX:USDCAD' },
-  { sym: 'USDCHF', name: 'US Dollar / Swiss Franc', desc: 'Major FX', icon: 'CH', p: 0.8845, pip: 0.0001, dec: 5, spread: 1.3, tv: 'FX:USDCHF' },
-  { sym: 'NZDUSD', name: 'New Zealand Dollar / US Dollar', desc: 'Major FX', icon: 'NZ', p: 0.6122, pip: 0.0001, dec: 5, spread: 1.6, tv: 'FX:NZDUSD' },
-  { sym: 'XAUUSD', name: 'Gold / US Dollar', desc: 'Commodity', icon: 'AU', p: 2338.5, pip: 0.1, dec: 2, spread: 2.4, tv: 'OANDA:XAUUSD' },
-  { sym: 'BTCUSD', name: 'Bitcoin / US Dollar', desc: 'Crypto', icon: 'BTC', p: 67450, pip: 1, dec: 1, spread: 25, tv: 'BITSTAMP:BTCUSD' },
-  { sym: 'US30', name: 'Dow Jones 30', desc: 'Index', icon: 'DJ', p: 39120, pip: 1, dec: 1, spread: 2, tv: 'CAPITALCOM:US30' }
+  { sym: 'EURUSD', name: 'Euro / US Dollar', desc: 'Major FX', icon: 'EU', p: 1.0875, pip: 0.0001, dec: 5, spread: 0.8, tv: 'FX:EURUSD', type: 'fx', base: 'EUR' },
+  { sym: 'GBPUSD', name: 'British Pound / US Dollar', desc: 'Major FX', icon: 'GB', p: 1.2742, pip: 0.0001, dec: 5, spread: 0.9, tv: 'FX:GBPUSD', type: 'fx', base: 'GBP' },
+  { sym: 'USDJPY', name: 'US Dollar / Japanese Yen', desc: 'Major FX', icon: 'JP', p: 156.42, pip: 0.01, dec: 3, spread: 1.1, tv: 'FX:USDJPY', type: 'fx', base: 'JPY' },
+  { sym: 'AUDUSD', name: 'Australian Dollar / US Dollar', desc: 'Major FX', icon: 'AU', p: 0.6632, pip: 0.0001, dec: 5, spread: 1.0, tv: 'FX:AUDUSD', type: 'fx', base: 'AUD' },
+  { sym: 'USDCAD', name: 'US Dollar / Canadian Dollar', desc: 'Major FX', icon: 'CA', p: 1.3654, pip: 0.0001, dec: 5, spread: 1.2, tv: 'FX:USDCAD', type: 'fx', base: 'CAD' },
+  { sym: 'USDCHF', name: 'US Dollar / Swiss Franc', desc: 'Major FX', icon: 'CH', p: 0.8845, pip: 0.0001, dec: 5, spread: 1.3, tv: 'FX:USDCHF', type: 'fx', base: 'CHF' },
+  { sym: 'NZDUSD', name: 'New Zealand Dollar / US Dollar', desc: 'Major FX', icon: 'NZ', p: 0.6122, pip: 0.0001, dec: 5, spread: 1.6, tv: 'FX:NZDUSD', type: 'fx', base: 'NZD' },
+  { sym: 'XAUUSD', name: 'Gold / US Dollar', desc: 'Commodity', icon: 'AU', p: 2338.5, pip: 0.1, dec: 2, spread: 2.4, tv: 'OANDA:XAUUSD', type: 'gold' },
+  { sym: 'BTCUSD', name: 'Bitcoin / US Dollar', desc: 'Crypto', icon: 'BTC', p: 67450, pip: 1, dec: 1, spread: 25, tv: 'BITSTAMP:BTCUSD', type: 'crypto' },
+  { sym: 'US30', name: 'Dow Jones 30', desc: 'Index', icon: 'DJ', p: 39120, pip: 1, dec: 1, spread: 2, tv: 'CAPITALCOM:US30', type: 'sim' }
 ];
+
 var state = { open: {}, bid: {}, hist: {}, el: {} }, changes = {};
 function fmtPrice(v, d) { return Number(v).toFixed(d); }
 
 function buildMarket() {
   var body = document.querySelector('#marketBody'); if (!body) return;
+  
+  // Set initial fake history just for the sparkline look
   for (var i = 0; i < MARKETS.length; i++) {
     (function (m) {
-      state.open[m.sym] = m.p; state.bid[m.sym] = m.p * (1 + (Math.random() - 0.5) * 0.0012);
+      state.open[m.sym] = m.p; state.bid[m.sym] = m.p;
       var hist = []; for (var k = 0; k < 30; k++) hist.push(m.p * (1 + (Math.random() - 0.5) * 0.003));
       state.hist[m.sym] = hist;
+      
       var tr = document.createElement('tr'); tr.dataset.sym = m.sym;
       tr.innerHTML = '<td><div class="sym-cell"><span class="sym-ico">' + m.icon + '</span><div><div class="sym-name">' + m.sym + '</div><div class="sym-desc">' + m.name + '</div></div></div></td><td class="price-cell" data-bid>—</td><td class="price-cell" data-ask>—</td><td class="change-cell flat" data-chg>—</td><td class="spread-cell" data-spr>—</td><td class="trend-cell"><canvas class="spark-canvas" width="220" height="68" data-spark></canvas></td>';
       body.appendChild(tr);
@@ -345,24 +328,91 @@ function buildMarket() {
   });
 }
 
-function updateMarket() {
+// This function fetches REAL live data from free public APIs
+async function fetchRealMarketData() {
+  try {
+    // 1. Fetch Forex & Metals from ExchangeRate API (Free, no key)
+    const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
+    const fxData = await fxRes.json();
+    
+    if (fxData && fxData.rates) {
+      MARKETS.forEach(function(m) {
+        if (m.type === 'fx') {
+          // If EURUSD, rate is 1 / EUR. If USDJPY, rate is JPY.
+          var isInverse = m.sym.startsWith(m.base);
+          var rate = fxData.rates[m.base];
+          if (rate) {
+            state.bid[m.sym] = isInverse ? (1 / rate) : rate;
+          }
+        }
+        if (m.type === 'gold' && fxData.rates.XAU) {
+           // API sometimes provides XAU. If so, we can use it.
+           state.bid[m.sym] = 1 / fxData.rates.XAU; 
+        }
+      });
+    }
+
+    // 2. Fetch Crypto from Binance (Free, real-time)
+    const btcRes = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
+    const btcData = await btcRes.json();
+    if (btcData && btcData.price) {
+      state.bid['BTCUSD'] = parseFloat(btcData.price);
+    }
+
+    // 3. Simulate US30 (Free real-time indices API is hard to find)
+    var us30 = state.bid['US30'];
+    state.bid['US30'] = us30 + (Math.random() - 0.5) * 5;
+
+    updateMarketDOM();
+  } catch (error) {
+    console.log("API Error, using simulated data fallback", error);
+    simulateMarketFallback();
+  }
+}
+
+// Fallback just in case APIs block us
+function simulateMarketFallback() {
+  for (var i = 0; i < MARKETS.length; i++) {
+    var m = MARKETS[i];
+    var s = state.bid[m.sym], driftScale = m.pip >= 1 ? 3 : 8;
+    s = Math.max(m.pip, s + (Math.random() - 0.5) * m.pip * driftScale);
+    state.bid[m.sym] = s;
+  }
+  updateMarketDOM();
+}
+
+function updateMarketDOM() {
   for (var i = 0; i < MARKETS.length; i++) {
     (function (m) {
-      var s = state.bid[m.sym], driftScale = m.pip >= 1 ? 3 : 8;
-      s = Math.max(m.pip, s + (Math.random() - 0.5) * m.pip * driftScale); state.bid[m.sym] = s;
-      var hist = state.hist[m.sym]; hist.push(s); if (hist.length > 30) hist.shift();
-      var ask = s + m.spread * m.pip, ch = ((s - state.open[m.sym]) / state.open[m.sym]) * 100; changes[m.sym] = ch;
+      var s = state.bid[m.sym];
+      var hist = state.hist[m.sym]; 
+      hist.push(s); if (hist.length > 30) hist.shift();
+      
+      var ask = s + m.spread * m.pip;
+      var ch = ((s - state.open[m.sym]) / state.open[m.sym]) * 100; 
+      changes[m.sym] = ch;
+      
       var el = state.el[m.sym]; if (!el) return;
+      
       if (el.bid.dataset.prev) {
         var prev = Number(el.bid.dataset.prev);
         if (s !== prev) { el.bid.classList.remove('flash-up', 'flash-down'); void el.bid.offsetWidth; el.bid.classList.add(s > prev ? 'flash-up' : 'flash-down'); }
       }
-      el.bid.dataset.prev = String(s); el.bid.textContent = fmtPrice(s, m.dec); el.ask.textContent = fmtPrice(ask, m.dec); el.spr.textContent = m.spread.toFixed(1) + ' pips';
-      var sign = ch >= 0 ? '+' : ''; el.chg.textContent = sign + ch.toFixed(2) + '%'; el.chg.className = 'change-cell ' + (Math.abs(ch) < 0.005 ? 'flat' : (ch > 0 ? 'up' : 'down'));
+      el.bid.dataset.prev = String(s); 
+      el.bid.textContent = fmtPrice(s, m.dec); 
+      el.ask.textContent = fmtPrice(ask, m.dec); 
+      el.spr.textContent = m.spread.toFixed(1) + ' pips';
+      
+      var sign = ch >= 0 ? '+' : ''; 
+      el.chg.textContent = sign + ch.toFixed(2) + '%'; 
+      el.chg.className = 'change-cell ' + (Math.abs(ch) < 0.005 ? 'flat' : (ch > 0 ? 'up' : 'down'));
+      
       drawSpark(el.cv, hist, ch >= 0);
     })(MARKETS[i]);
   }
-  var lu = document.querySelector('#lastUpdate'); if (lu) lu.textContent = new Date().toLocaleTimeString();
+  
+  var lu = document.querySelector('#lastUpdate'); 
+  if (lu) lu.textContent = new Date().toLocaleTimeString();
   updateStrength();
 }
 
@@ -370,13 +420,16 @@ function updateStrength() {
   var list = document.querySelector('#strengthList'); if (!list) return;
   var pairs = { EURUSD: ['EUR', 'USD'], GBPUSD: ['GBP', 'USD'], USDJPY: ['USD', 'JPY'], AUDUSD: ['AUD', 'USD'], USDCAD: ['USD', 'CAD'], USDCHF: ['USD', 'CHF'], NZDUSD: ['NZD', 'USD'] };
   var scores = {}, counts = {};
+  
   Object.keys(pairs).forEach(function (sym) {
     var ch = changes[sym] || 0, b = pairs[sym][0], q = pairs[sym][1];
     scores[b] = (scores[b] || 0) + ch; counts[b] = (counts[b] || 0) + 1;
     scores[q] = (scores[q] || 0) - ch; counts[q] = (counts[q] || 0) + 1;
   });
+  
   var arr = Object.keys(scores).map(function (c) { return { c: c, v: scores[c] / (counts[c] || 1) }; }).sort(function (a, b) { return b.v - a.v; });
   var maxAbs = 0.0001; arr.forEach(function (x) { maxAbs = Math.max(maxAbs, Math.abs(x.v)); });
+  
   list.innerHTML = arr.map(function (x) {
     var up = x.v >= 0, width = Math.min(100, (Math.abs(x.v) / maxAbs) * 100);
     return '<div class="strength-row"><div class="strength-flag">' + x.c + '</div><div class="strength-info"><div class="strength-top"><span class="strength-code">' + x.c + '</span><span class="strength-score" style="color:' + (up ? 'var(--green)' : 'var(--red)') + '">' + (up ? '+' : '') + x.v.toFixed(2) + '</span></div><div class="strength-bar-track"><div class="strength-bar-fill ' + (up ? 'up' : 'down') + '" style="width:' + width + '%"></div></div></div></div>';
@@ -402,12 +455,17 @@ function initCalculator() {
     var bal = Number(document.querySelector('#calcBalance').value) || 0, risk = Number(document.querySelector('#calcRisk').value) || 0;
     var sl = Number(document.querySelector('#calcSL').value) || 0, pair = document.querySelector('#calcPair').value;
     var riskAmount = bal * (risk / 100);
+    
+    // Use the real live price from our fetched data state
     var price = state.bid[pair] || (MARKETS.filter(function (m) { return m.sym === pair; })[0] || {}).p || 1;
+    
     var pipValue = 10;
     if (pair === 'USDJPY') pipValue = 1000 / price;
     else if (pair === 'USDCAD' || pair === 'USDCHF') pipValue = 10 / price;
     else if (pair === 'XAUUSD') pipValue = 10;
+    
     var lots = sl > 0 ? riskAmount / (sl * pipValue) : 0;
+    
     document.querySelector('#resultLots').textContent = lots.toFixed(2);
     document.querySelector('#resultMini').textContent = (lots * 10).toFixed(1);
     document.querySelector('#resultMicro').textContent = String(Math.round(lots * 100));
@@ -596,7 +654,13 @@ function initAdmin() {
 function init() {
   var year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
   initTheme(); initPreloader(); initNav(); initReveal(); initActions(); initOverlayClosers(); initFaq(); initSlider(); initCalculator(); initServices(); initCheckout(); initPages(); initAdmin(); initPasswordToggles(); initEsc();
-  applyContent(); buildEditor(); renderTicker(); buildMarket(); updateMarket(); setInterval(updateMarket, 2500);
+  applyContent(); buildEditor(); renderTicker(); 
+  
+  buildMarket(); 
+  
+  // Fetch real data on load, then update every 15 seconds
+  fetchRealMarketData();
+  setInterval(fetchRealMarketData, 15000);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
