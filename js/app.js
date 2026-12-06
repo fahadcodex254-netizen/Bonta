@@ -308,7 +308,6 @@ function fmtPrice(v, d) { return Number(v).toFixed(d); }
 function buildMarket() {
   var body = document.querySelector('#marketBody'); if (!body) return;
   
-  // Set initial fake history just for the sparkline look
   for (var i = 0; i < MARKETS.length; i++) {
     (function (m) {
       state.open[m.sym] = m.p; state.bid[m.sym] = m.p;
@@ -328,17 +327,15 @@ function buildMarket() {
   });
 }
 
-// This function fetches REAL live data from free public APIs
+// Fetch REAL live data from free public APIs
 async function fetchRealMarketData() {
   try {
-    // 1. Fetch Forex & Metals from ExchangeRate API (Free, no key)
     const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
     const fxData = await fxRes.json();
     
     if (fxData && fxData.rates) {
       MARKETS.forEach(function(m) {
         if (m.type === 'fx') {
-          // If EURUSD, rate is 1 / EUR. If USDJPY, rate is JPY.
           var isInverse = m.sym.startsWith(m.base);
           var rate = fxData.rates[m.base];
           if (rate) {
@@ -346,20 +343,17 @@ async function fetchRealMarketData() {
           }
         }
         if (m.type === 'gold' && fxData.rates.XAU) {
-           // API sometimes provides XAU. If so, we can use it.
            state.bid[m.sym] = 1 / fxData.rates.XAU; 
         }
       });
     }
 
-    // 2. Fetch Crypto from Binance (Free, real-time)
     const btcRes = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
     const btcData = await btcRes.json();
     if (btcData && btcData.price) {
       state.bid['BTCUSD'] = parseFloat(btcData.price);
     }
 
-    // 3. Simulate US30 (Free real-time indices API is hard to find)
     var us30 = state.bid['US30'];
     state.bid['US30'] = us30 + (Math.random() - 0.5) * 5;
 
@@ -370,7 +364,6 @@ async function fetchRealMarketData() {
   }
 }
 
-// Fallback just in case APIs block us
 function simulateMarketFallback() {
   for (var i = 0; i < MARKETS.length; i++) {
     var m = MARKETS[i];
@@ -456,7 +449,6 @@ function initCalculator() {
     var sl = Number(document.querySelector('#calcSL').value) || 0, pair = document.querySelector('#calcPair').value;
     var riskAmount = bal * (risk / 100);
     
-    // Use the real live price from our fetched data state
     var price = state.bid[pair] || (MARKETS.filter(function (m) { return m.sym === pair; })[0] || {}).p || 1;
     
     var pipValue = 10;
@@ -476,18 +468,17 @@ function initCalculator() {
 
 // 8. PAGES & SERVICES
 var SERVICES = {
-  signals: { title: 'Premium Trading Signals', sub: 'Real-time entries, exits and full trade rationale.', cta: 'Get Started', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get</h2><ul><li>15–20 high-quality signals per week on Professional</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap with win-rate transparency</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
-  copy: { title: 'Copy Trading', sub: 'Mirror verified traders automatically, at your chosen risk level.', cta: 'Get Started', html: '<p>Copy trading lets you allocate capital to a verified strategy and have every trade mirrored on your own account automatically.</p><h2>Why copy trade with Bonta FX?</h2><ul><li>Verified, audited track records — no screenshots</li><li>Risk presets: conservative, balanced or aggressive</li><li>Full control — stop copying or change allocation any time</li><li>Your funds stay in your own broker account</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day.</p>' },
-  management: { title: 'Account Management', sub: 'Professional portfolio management with disciplined risk models.', cta: 'Get Started', html: '<p>Our desk manages your account using a documented, rules-based approach built around capital preservation first.</p><h2>How it works</h2><ul><li>Discovery call to map your goals, risk tolerance and timeline</li><li>Written mandate covering max drawdown and target return</li><li>Active management with weekly reporting</li><li>Performance fee only on new high-water marks</li></ul><p>Account management is available to qualifying accounts only. Submit your details and we will schedule a suitability call.</p>' },
-  education: { title: 'Education & Mentorship', sub: 'From fundamentals to advanced price-action mastery.', cta: 'Get Started', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Curriculum</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&amp;A</li><li>One-on-one mentorship on VIP Elite</li></ul><p>Every module includes homework and a review so the concepts stick.</p>' },
-  funded: { title: 'Funded Challenges', sub: 'Prove your skill and trade a funded account with up to 90% profit split.', cta: 'Get Started', html: '<p>Pass a structured evaluation and trade firm capital — without risking your own.</p><h2>Evaluation structure</h2><ul><li>Phase 1: profit target with a defined max drawdown</li><li>Phase 2: consistency and risk discipline check</li><li>Funded phase: up to 90% profit split</li><li>Scaling plan as your account grows</li></ul><p>We also include risk training so you approach the challenge with a plan, not a gamble.</p>' },
-  risk: { title: 'Risk Management Tools', sub: 'Keep your capital protected in every market condition.', cta: 'Get Started', html: '<p>Position sizing, drawdown control and portfolio heat management — the boring things that keep traders in the game.</p><h2>Included tools</h2><ul><li>Lot-size calculator with pip-value accuracy</li><li>Drawdown and daily-loss alerts</li><li>Portfolio heat-map across correlated pairs</li><li>Trade journal templates and review checklists</li></ul><p>Members get access to the full toolkit plus monthly risk audits.</p>' },
-  straddle: { title: 'Straddle EA', sub: 'Automated breakout capture for MT4 and MT5.', cta: 'Get Started', html: '<p>The Bonta Straddle EA places simultaneous buy and sell orders around key levels, capturing breakouts in either direction.</p><h2>Key features</h2><ul><li>Configurable buffer, stop-loss and take-profit</li><li>Built-in spread filter and news pause</li><li>One-trade-at-a-time mode for tight risk control</li><li>Works on forex majors, gold and indices</li></ul><p>Includes setup guide, recommended settings and email support.</p>' }
+  smc: { title: 'SMC Scanner', sub: 'Advanced Smart Money Concepts Indicator', cta: 'Buy for $150', html: '<p>The Bonta SMC Scanner is a powerful custom indicator for MT4/MT5 that automatically identifies high-probability institutional setups.</p><h2>What it detects:</h2><ul><li>Order Blocks (OB)</li><li>Fair Value Gaps (FVG)</li><li>Liquidity Sweeps & Stop Hunts</li><li>Market Structure Shifts (BOS/CHOCH)</li></ul><p>Never miss a smart money setup again. Perfect for both scalpers and swing traders.</p>' },
+  ea: { title: 'Bonta EA', sub: 'Fully Automated Trading Robot', cta: 'Buy for $300', html: '<p>The Bonta Expert Advisor takes the emotion out of trading. It runs 24/5 on your MT4/MT5 terminal, executing trades based on our proven institutional algorithms.</p><h2>Features:</h2><ul><li>Fully automated execution</li><li>Built-in risk management (SL/TP)</li><li>Works on Forex, Indices, and Gold</li><li>Includes step-by-step setup guide</li></ul><p>Plug it in, turn it on, and let the algorithm do the heavy lifting.</p>' },
+  signals: { title: 'Trading Signals', sub: '$60 Monthly / $150 Yearly', cta: 'Subscribe Now', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get:</h2><ul><li>15–20 high-quality signals per week</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
+  copy: { title: 'Copy Trading', sub: '50/50 Profit Split', cta: 'Start Copying', html: '<p>Copy trading lets you allocate capital to our verified strategy and have every trade mirrored on your own account automatically.</p><h2>Pricing:</h2><ul><li><strong>Linking Fee:</strong> $50 (one-time)</li><li><strong>Deposit Range:</strong> $50 - $1,000</li><li><strong>Profit Split:</strong> 50% to you, 50% to Bonta FX</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day. Your funds always stay in your own broker account.</p>' },
+  management: { title: 'Account Management', sub: 'Professional Portfolio Management', cta: 'Apply Now', html: '<p>Our desk manages your account using a documented, rules-based approach built around capital preservation first.</p><h2>Account Tiers:</h2><ul><li><strong>Tier 1:</strong> $1,000 - $4,000</li><li><strong>Tier 2:</strong> $2,000 - $6,000</li><li><strong>Tier 3:</strong> $3,000 - $9,000</li><li><strong>Tier 4:</strong> $5,000 - $15,000</li></ul><p>Account management is available to qualifying accounts only. Submit your details and we will schedule a suitability call.</p>' },
+  education: { title: 'Education & Mentorship', sub: 'Master The Markets', cta: 'Join Class', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Pricing:</h2><ul><li><strong>Online Classes:</strong> $300</li><li><strong>Physical Classes:</strong> $400</li></ul><h2>Curriculum:</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&A</li></ul><p>Every module includes homework and a review so the concepts stick.</p>' }
 };
-var currentService = 'signals';
+var currentService = 'smc';
 
 function openService(key) {
-  var d = SERVICES[key] || SERVICES.signals; currentService = key;
+  var d = SERVICES[key] || SERVICES.smc; currentService = key;
   document.querySelector('#serviceTitle').textContent = d.title; document.querySelector('#serviceSubtitle').textContent = d.sub;
   document.querySelector('#serviceContent').innerHTML = d.html; document.querySelector('#serviceCta').textContent = d.cta || 'Get Started';
   openOverlay('#serviceOverlay');
@@ -504,7 +495,7 @@ function initServices() {
   for (var i = 0; i < cards.length; i++) {
     (function (card) {
       card.addEventListener('click', function (e) {
-        if (e.target.closest('.card-cta')) { openCheckout(card.dataset.service, 'Professional'); return; }
+        if (e.target.closest('.card-cta')) { openCheckout(card.dataset.service, 'Standard'); return; }
         openService(card.dataset.service);
       });
     })(cards[i]);
@@ -516,7 +507,7 @@ function initServices() {
     })(links[j]);
   }
   var cta = document.querySelector('#serviceCta');
-  if (cta) cta.addEventListener('click', function () { openCheckout(currentService, 'Professional'); });
+  if (cta) cta.addEventListener('click', function () { openCheckout(currentService, 'Standard'); });
 }
 
 function initCheckout() {
@@ -658,7 +649,6 @@ function init() {
   
   buildMarket(); 
   
-  // Fetch real data on load, then update every 15 seconds
   fetchRealMarketData();
   setInterval(fetchRealMarketData, 15000);
 }
