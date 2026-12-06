@@ -29,14 +29,23 @@ function setTheme(t) {
   LS.set('theme', t);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', t === 'dark' ? '#0B1120' : '#F8FAFC');
+  
+  // Update toggle button labels for accessibility
+  var toggles = document.querySelectorAll('#themeToggle,[data-theme-toggle]');
+  for(var i=0; i<toggles.length; i++){
+      toggles[i].setAttribute('aria-label', t === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+  }
+  
   renderTicker();
 }
 
 function initTheme() {
   var saved = LS.get('theme', 'dark');
   document.documentElement.setAttribute('data-theme', saved);
+  
   var toggles = document.querySelectorAll('#themeToggle,[data-theme-toggle]');
   for (var i = 0; i < toggles.length; i++) {
+    toggles[i].setAttribute('aria-label', saved === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
     toggles[i].addEventListener('click', function () {
       setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
@@ -529,7 +538,6 @@ var PLAN_DATA = {
 var currentService = 'smc';
 var activePlanKey = '';
 
-// Function to open Service description (from Services cards)
 function openService(key) {
   var d = SERVICES[key] || SERVICES.smc; currentService = key;
   document.querySelector('#serviceTitle').textContent = d.title; document.querySelector('#serviceSubtitle').textContent = d.sub;
@@ -537,7 +545,6 @@ function openService(key) {
   openOverlay('#serviceOverlay');
 }
 
-// Function to open Pricing Details (from Pricing cards)
 window.openPlanDetails = function(key) {
   var d = PLAN_DATA[key];
   if(!d) return;
@@ -563,35 +570,29 @@ window.openPlanDetails = function(key) {
     `;
     optWrap.appendChild(label);
     
-    // Add visual state on click
     label.addEventListener('click', function() {
       document.querySelectorAll('.plan-option-label').forEach(l => l.classList.remove('checked'));
       label.classList.add('checked');
     });
   });
   
-  // Trigger first check visual
   var firstLabel = optWrap.querySelector('.plan-option-label');
   if(firstLabel) firstLabel.classList.add('checked');
   
   openOverlay('#pricingOverlay');
 }
 
-// Handle "Proceed to Payment"
 document.querySelector('#planProceedBtn').addEventListener('click', function() {
   var selectedRadio = document.querySelector('input[name="planSelect"]:checked');
   if(!selectedRadio) { alert("Please select an option."); return; }
   
   var selectedPlanId = selectedRadio.value;
   
-  // Close pricing details overlay
   closeOverlayEl(document.querySelector('#pricingOverlay'));
   
-  // Setup Checkout Form
   var svcSelect = document.querySelector('#coService');
   var planSelect = document.querySelector('#coPlan');
   
-  // Clear and set Service
   svcSelect.innerHTML = '';
   var optSvc = document.createElement('option');
   optSvc.value = activePlanKey;
@@ -599,7 +600,6 @@ document.querySelector('#planProceedBtn').addEventListener('click', function() {
   optSvc.selected = true;
   svcSelect.appendChild(optSvc);
   
-  // Clear and set Plan
   planSelect.innerHTML = '';
   var optPlan = document.createElement('option');
   optPlan.value = selectedPlanId;
@@ -607,7 +607,6 @@ document.querySelector('#planProceedBtn').addEventListener('click', function() {
   optPlan.selected = true;
   planSelect.appendChild(optPlan);
   
-  // Open Checkout
   openOverlay('#checkoutOverlay');
 });
 
@@ -726,6 +725,7 @@ function showAdminApp(show) {
 }
 
 function initAdmin() {
+  // Note: The admin button is hidden, but the logic remains in case you want to trigger it
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-admin-open]')) { e.preventDefault(); openOverlay('#adminOverlay'); showAdminApp(sessionStorage.getItem(PFX + 'admin') === '1'); }
     var closeBtn = e.target.closest('[data-admin-close]');
