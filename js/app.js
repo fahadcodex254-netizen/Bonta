@@ -1,5 +1,5 @@
 /* ============================================================
-   BONTA FX — Cyber Terminal Logic
+   BONTA FX — Application Logic
 ============================================================ */
 
 // 1. CONFIG & HELPERS
@@ -28,7 +28,7 @@ function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   LS.set('theme', t);
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', t === 'dark' ? '#06080F' : '#F0F4F8');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#0B1120' : '#F8FAFC');
   renderTicker();
 }
 
@@ -106,7 +106,7 @@ function initNav() {
   }
 }
 
-// 4. CYBER PRELOADER & UI
+// 4. PRELOADER & UI
 function initPreloader() {
   var p = document.getElementById('preloader');
   var percentEl = document.getElementById('loadPercent');
@@ -119,15 +119,14 @@ function initPreloader() {
 
   var progress = 0;
   var messages = [
-    "INITIALIZING...",
-    "ESTABLISHING SECURE LINK...",
-    "DECRYPTING MARKET DATA...",
-    "SYNCHRONIZING ASSETS...",
-    "TERMINAL READY."
+    "Connecting...",
+    "Loading Market Data...",
+    "Securing Connection...",
+    "Almost Ready...",
+    "Welcome to Bonta FX."
   ];
   var msgIndex = 0;
   
-  // Typewriter effect
   function typeMessage() {
     if (msgIndex >= messages.length) return;
     var msg = messages[msgIndex];
@@ -149,7 +148,6 @@ function initPreloader() {
   
   typeMessage();
 
-  // Counter animation
   var counter = setInterval(function() {
     progress += Math.floor(Math.random() * 8) + 2;
     if (progress >= 100) {
@@ -158,7 +156,7 @@ function initPreloader() {
       setTimeout(function() {
         p.classList.add('hide');
         setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 600);
-      }, 500); // Slight pause at 100% before hiding
+      }, 500); 
     }
     percentEl.textContent = progress;
   }, 40);
@@ -308,7 +306,7 @@ function drawSpark(cv, hist, up) {
     var x = pad + (i / (hist.length - 1)) * (w - pad * 2), y = h - pad - ((hist[i] - min) / range) * (h - pad * 2);
     if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
   }
-  ctx.strokeStyle = up ? '#00F5A0' : '#FF3366'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.strokeStyle = up ? '#10B981' : '#EF4444'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
 }
 
 // 6. MARKET
@@ -420,13 +418,13 @@ function initCalculator() {
 
 // 8. PAGES & SERVICES
 var SERVICES = {
-  signals: { title: 'Premium Trading Signals', sub: 'Real-time entries, exits and full trade rationale.', cta: 'Initialize Protocol', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get</h2><ul><li>15–20 high-quality signals per week on Professional</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap with win-rate transparency</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
-  copy: { title: 'Copy Trading', sub: 'Mirror verified traders automatically, at your chosen risk level.', cta: 'Initialize Protocol', html: '<p>Copy trading lets you allocate capital to a verified strategy and have every trade mirrored on your own account automatically.</p><h2>Why copy trade with Bonta FX?</h2><ul><li>Verified, audited track records — no screenshots</li><li>Risk presets: conservative, balanced or aggressive</li><li>Full control — stop copying or change allocation any time</li><li>Your funds stay in your own broker account</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day.</p>' },
-  management: { title: 'Account Management', sub: 'Professional portfolio management with disciplined risk models.', cta: 'Apply for Management', html: '<p>Our desk manages your account using a documented, rules-based approach built around capital preservation first.</p><h2>How it works</h2><ul><li>Discovery call to map your goals, risk tolerance and timeline</li><li>Written mandate covering max drawdown and target return</li><li>Active management with weekly reporting</li><li>Performance fee only on new high-water marks</li></ul><p>Account management is available to qualifying accounts only. Submit your details and we will schedule a suitability call.</p>' },
-  education: { title: 'Education & Mentorship', sub: 'From fundamentals to advanced price-action mastery.', cta: 'Start Learning', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Curriculum</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&amp;A</li><li>One-on-one mentorship on VIP Elite</li></ul><p>Every module includes homework and a review so the concepts stick.</p>' },
-  funded: { title: 'Funded Challenges', sub: 'Prove your skill and trade a funded account with up to 90% profit split.', cta: 'Take the Challenge', html: '<p>Pass a structured evaluation and trade firm capital — without risking your own.</p><h2>Evaluation structure</h2><ul><li>Phase 1: profit target with a defined max drawdown</li><li>Phase 2: consistency and risk discipline check</li><li>Funded phase: up to 90% profit split</li><li>Scaling plan as your account grows</li></ul><p>We also include risk training so you approach the challenge with a plan, not a gamble.</p>' },
-  risk: { title: 'Risk Management Tools', sub: 'Keep your capital protected in every market condition.', cta: 'Get Risk Tools', html: '<p>Position sizing, drawdown control and portfolio heat management — the boring things that keep traders in the game.</p><h2>Included tools</h2><ul><li>Lot-size calculator with pip-value accuracy</li><li>Drawdown and daily-loss alerts</li><li>Portfolio heat-map across correlated pairs</li><li>Trade journal templates and review checklists</li></ul><p>Members get access to the full toolkit plus monthly risk audits.</p>' },
-  straddle: { title: 'Straddle EA', sub: 'Automated breakout capture for MT4 and MT5.', cta: 'Get the EA', html: '<p>The Bonta Straddle EA places simultaneous buy and sell orders around key levels, capturing breakouts in either direction.</p><h2>Key features</h2><ul><li>Configurable buffer, stop-loss and take-profit</li><li>Built-in spread filter and news pause</li><li>One-trade-at-a-time mode for tight risk control</li><li>Works on forex majors, gold and indices</li></ul><p>Includes setup guide, recommended settings and email support.</p>' }
+  signals: { title: 'Premium Trading Signals', sub: 'Real-time entries, exits and full trade rationale.', cta: 'Get Started', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get</h2><ul><li>15–20 high-quality signals per week on Professional</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap with win-rate transparency</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
+  copy: { title: 'Copy Trading', sub: 'Mirror verified traders automatically, at your chosen risk level.', cta: 'Get Started', html: '<p>Copy trading lets you allocate capital to a verified strategy and have every trade mirrored on your own account automatically.</p><h2>Why copy trade with Bonta FX?</h2><ul><li>Verified, audited track records — no screenshots</li><li>Risk presets: conservative, balanced or aggressive</li><li>Full control — stop copying or change allocation any time</li><li>Your funds stay in your own broker account</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day.</p>' },
+  management: { title: 'Account Management', sub: 'Professional portfolio management with disciplined risk models.', cta: 'Get Started', html: '<p>Our desk manages your account using a documented, rules-based approach built around capital preservation first.</p><h2>How it works</h2><ul><li>Discovery call to map your goals, risk tolerance and timeline</li><li>Written mandate covering max drawdown and target return</li><li>Active management with weekly reporting</li><li>Performance fee only on new high-water marks</li></ul><p>Account management is available to qualifying accounts only. Submit your details and we will schedule a suitability call.</p>' },
+  education: { title: 'Education & Mentorship', sub: 'From fundamentals to advanced price-action mastery.', cta: 'Get Started', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Curriculum</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&amp;A</li><li>One-on-one mentorship on VIP Elite</li></ul><p>Every module includes homework and a review so the concepts stick.</p>' },
+  funded: { title: 'Funded Challenges', sub: 'Prove your skill and trade a funded account with up to 90% profit split.', cta: 'Get Started', html: '<p>Pass a structured evaluation and trade firm capital — without risking your own.</p><h2>Evaluation structure</h2><ul><li>Phase 1: profit target with a defined max drawdown</li><li>Phase 2: consistency and risk discipline check</li><li>Funded phase: up to 90% profit split</li><li>Scaling plan as your account grows</li></ul><p>We also include risk training so you approach the challenge with a plan, not a gamble.</p>' },
+  risk: { title: 'Risk Management Tools', sub: 'Keep your capital protected in every market condition.', cta: 'Get Started', html: '<p>Position sizing, drawdown control and portfolio heat management — the boring things that keep traders in the game.</p><h2>Included tools</h2><ul><li>Lot-size calculator with pip-value accuracy</li><li>Drawdown and daily-loss alerts</li><li>Portfolio heat-map across correlated pairs</li><li>Trade journal templates and review checklists</li></ul><p>Members get access to the full toolkit plus monthly risk audits.</p>' },
+  straddle: { title: 'Straddle EA', sub: 'Automated breakout capture for MT4 and MT5.', cta: 'Get Started', html: '<p>The Bonta Straddle EA places simultaneous buy and sell orders around key levels, capturing breakouts in either direction.</p><h2>Key features</h2><ul><li>Configurable buffer, stop-loss and take-profit</li><li>Built-in spread filter and news pause</li><li>One-trade-at-a-time mode for tight risk control</li><li>Works on forex majors, gold and indices</li></ul><p>Includes setup guide, recommended settings and email support.</p>' }
 };
 var currentService = 'signals';
 
