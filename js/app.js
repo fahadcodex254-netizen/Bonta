@@ -327,7 +327,6 @@ function buildMarket() {
   });
 }
 
-// Fetch REAL live data from free public APIs
 async function fetchRealMarketData() {
   try {
     const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -466,23 +465,152 @@ function initCalculator() {
   });
 }
 
-// 8. PAGES & SERVICES
+// 8. PAGES & SERVICES & PRICING
 var SERVICES = {
   smc: { title: 'SMC Scanner', sub: 'Advanced Smart Money Concepts Indicator', cta: 'Buy for $150', html: '<p>The Bonta SMC Scanner is a powerful custom indicator for MT4/MT5 that automatically identifies high-probability institutional setups.</p><h2>What it detects:</h2><ul><li>Order Blocks (OB)</li><li>Fair Value Gaps (FVG)</li><li>Liquidity Sweeps & Stop Hunts</li><li>Market Structure Shifts (BOS/CHOCH)</li></ul><p>Never miss a smart money setup again. Perfect for both scalpers and swing traders.</p>' },
   ea: { title: 'Bonta EA', sub: 'Fully Automated Trading Robot', cta: 'Buy for $300', html: '<p>The Bonta Expert Advisor takes the emotion out of trading. It runs 24/5 on your MT4/MT5 terminal, executing trades based on our proven institutional algorithms.</p><h2>Features:</h2><ul><li>Fully automated execution</li><li>Built-in risk management (SL/TP)</li><li>Works on Forex, Indices, and Gold</li><li>Includes step-by-step setup guide</li></ul><p>Plug it in, turn it on, and let the algorithm do the heavy lifting.</p>' },
-  signals: { title: 'Trading Signals', sub: '$60 Monthly / $150 Yearly', cta: 'Subscribe Now', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get:</h2><ul><li>15–20 high-quality signals per week</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap</li></ul><p>Signals are designed for the London and New York sessions, with occasional Asian-session setups around major news.</p>' },
+  signals: { title: 'Trading Signals', sub: 'Real-time market alerts', cta: 'Subscribe Now', html: '<p>Our premium signal desk covers forex majors, indices, gold and crypto. Every alert includes entry, stop-loss, take-profit and a short written rationale so you understand the setup — not just the levels.</p><h2>What you get:</h2><ul><li>15–20 high-quality signals per week</li><li>Instant push alerts to WhatsApp and Telegram</li><li>Trade management updates and partial-close guidance</li><li>Weekly performance recap</li></ul>' },
   copy: { title: 'Copy Trading', sub: '50/50 Profit Split', cta: 'Start Copying', html: '<p>Copy trading lets you allocate capital to our verified strategy and have every trade mirrored on your own account automatically.</p><h2>Pricing:</h2><ul><li><strong>Linking Fee:</strong> $50 (one-time)</li><li><strong>Deposit Range:</strong> $50 - $1,000</li><li><strong>Profit Split:</strong> 50% to you, 50% to Bonta FX</li></ul><p>Ideal for traders who want exposure to a proven system without watching charts all day. Your funds always stay in your own broker account.</p>' },
   management: { title: 'Account Management', sub: 'Professional Portfolio Management', cta: 'Apply Now', html: '<p>Our desk manages your account using a documented, rules-based approach built around capital preservation first.</p><h2>Account Tiers:</h2><ul><li><strong>Tier 1:</strong> $1,000 - $4,000</li><li><strong>Tier 2:</strong> $2,000 - $6,000</li><li><strong>Tier 3:</strong> $3,000 - $9,000</li><li><strong>Tier 4:</strong> $5,000 - $15,000</li></ul><p>Account management is available to qualifying accounts only. Submit your details and we will schedule a suitability call.</p>' },
-  education: { title: 'Education & Mentorship', sub: 'Master The Markets', cta: 'Join Class', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Pricing:</h2><ul><li><strong>Online Classes:</strong> $300</li><li><strong>Physical Classes:</strong> $400</li></ul><h2>Curriculum:</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&A</li></ul><p>Every module includes homework and a review so the concepts stick.</p>' }
+  propfirm: { title: 'Prop-Firm Account Management', sub: 'We pass the challenge, you keep the profits.', cta: 'Apply Now', html: '<p>Struggling to pass your prop firm challenge? Let our professional trading desk handle it for you.</p><h2>Details:</h2><ul><li><strong>Challenge Size:</strong> $50,000 - $200,000</li><li><strong>Profit Split:</strong> 50% to you, 50% to Bonta FX</li></ul><p>We manage the risk and the rules. Once you get funded and request a payout, we split the profit 50/50.</p>' },
+  education: { title: 'Education & Mentorship', sub: 'Master The Markets', cta: 'Join Class', html: '<p>Structured education that takes you from chart basics to a repeatable, risk-first trading process.</p><h2>Pricing:</h2><ul><li><strong>Online Classes:</strong> $300</li><li><strong>Physical Classes:</strong> $400</li></ul><h2>Curriculum:</h2><ul><li>Market structure, liquidity and order flow basics</li><li>Price action and multi-timeframe confluence</li><li>Risk models, position sizing and journaling</li><li>Live weekly webinars and Q&A</li></ul>' }
 };
-var currentService = 'smc';
 
+var PLAN_DATA = {
+  signals: {
+    title: 'Trading Signals',
+    subtitle: 'Real-time market alerts delivered directly to you.',
+    desc: '<p>Get high-quality setups with full rationale. Includes WhatsApp/Telegram alerts.</p>',
+    options: [
+      { id: 'Monthly', label: 'Monthly Subscription', price: '$60' },
+      { id: 'Yearly', label: 'Yearly Subscription (Save 80%)', price: '$150' }
+    ]
+  },
+  copy: {
+    title: 'Copy Trading',
+    subtitle: 'Mirror our professional trades automatically.',
+    desc: '<p>We link your account to ours. You keep 50% of the profits generated. A one-time linking fee applies.</p>',
+    options: [
+      { id: 'Standard Copy', label: 'Copy Trading Setup', price: 'Linking Fee: $50 (Deposit $50-$1k)' }
+    ]
+  },
+  management: {
+    title: 'Account Management',
+    subtitle: 'Professional portfolio management.',
+    desc: '<p>Let our desk manage your account with disciplined risk models. Select your account tier below.</p>',
+    options: [
+      { id: 'Tier 1', label: 'Tier 1 Account', price: '$1,000 - $4,000 Capital' },
+      { id: 'Tier 2', label: 'Tier 2 Account', price: '$2,000 - $6,000 Capital' },
+      { id: 'Tier 3', label: 'Tier 3 Account', price: '$3,000 - $9,000 Capital' },
+      { id: 'Tier 4', label: 'Tier 4 Account', price: '$5,000 - $15,000 Capital' }
+    ]
+  },
+  propfirm: {
+    title: 'Prop-Firm Account Management',
+    subtitle: 'We help you pass prop firm challenges.',
+    desc: '<p>Our desk trades your challenge account. 50/50 profit split upon payout.</p>',
+    options: [
+      { id: '50K Challenge', label: '$50,000 Challenge', price: '50/50 Split' },
+      { id: '100K Challenge', label: '$100,000 Challenge', price: '50/50 Split' },
+      { id: '200K Challenge', label: '$200,000 Challenge', price: '50/50 Split' }
+    ]
+  },
+  education: {
+    title: 'Education & Mentorship',
+    subtitle: 'Master the markets with our guided programs.',
+    desc: '<p>From fundamentals to advanced price-action mastery. Choose your learning format.</p>',
+    options: [
+      { id: 'Online Class', label: 'Online Classes', price: '$300' },
+      { id: 'Physical Class', label: 'Physical Classes', price: '$400' }
+    ]
+  }
+};
+
+var currentService = 'smc';
+var activePlanKey = '';
+
+// Function to open Service description (from Services cards)
 function openService(key) {
   var d = SERVICES[key] || SERVICES.smc; currentService = key;
   document.querySelector('#serviceTitle').textContent = d.title; document.querySelector('#serviceSubtitle').textContent = d.sub;
   document.querySelector('#serviceContent').innerHTML = d.html; document.querySelector('#serviceCta').textContent = d.cta || 'Get Started';
   openOverlay('#serviceOverlay');
 }
+
+// Function to open Pricing Details (from Pricing cards)
+window.openPlanDetails = function(key) {
+  var d = PLAN_DATA[key];
+  if(!d) return;
+  activePlanKey = key;
+  
+  document.querySelector('#planTitle').textContent = d.title;
+  document.querySelector('#planSubtitle').textContent = d.subtitle;
+  document.querySelector('#planContent').innerHTML = d.desc;
+  
+  var optWrap = document.querySelector('#planOptions');
+  optWrap.innerHTML = '';
+  
+  d.options.forEach(function(opt, idx) {
+    var label = document.createElement('label');
+    label.className = 'plan-option-label';
+    label.innerHTML = `
+      <input type="radio" name="planSelect" value="${opt.id}" ${idx === 0 ? 'checked' : ''}>
+      <span class="radio-custom"></span>
+      <div class="opt-info">
+        <span class="opt-title">${opt.label}</span>
+        <span class="opt-price">${opt.price}</span>
+      </div>
+    `;
+    optWrap.appendChild(label);
+    
+    // Add visual state on click
+    label.addEventListener('click', function() {
+      document.querySelectorAll('.plan-option-label').forEach(l => l.classList.remove('checked'));
+      label.classList.add('checked');
+    });
+  });
+  
+  // Trigger first check visual
+  var firstLabel = optWrap.querySelector('.plan-option-label');
+  if(firstLabel) firstLabel.classList.add('checked');
+  
+  openOverlay('#pricingOverlay');
+}
+
+// Handle "Proceed to Payment"
+document.querySelector('#planProceedBtn').addEventListener('click', function() {
+  var selectedRadio = document.querySelector('input[name="planSelect"]:checked');
+  if(!selectedRadio) { alert("Please select an option."); return; }
+  
+  var selectedPlanId = selectedRadio.value;
+  
+  // Close pricing details overlay
+  closeOverlayEl(document.querySelector('#pricingOverlay'));
+  
+  // Setup Checkout Form
+  var svcSelect = document.querySelector('#coService');
+  var planSelect = document.querySelector('#coPlan');
+  
+  // Clear and set Service
+  svcSelect.innerHTML = '';
+  var optSvc = document.createElement('option');
+  optSvc.value = activePlanKey;
+  optSvc.textContent = PLAN_DATA[activePlanKey].title;
+  optSvc.selected = true;
+  svcSelect.appendChild(optSvc);
+  
+  // Clear and set Plan
+  planSelect.innerHTML = '';
+  var optPlan = document.createElement('option');
+  optPlan.value = selectedPlanId;
+  optPlan.textContent = selectedPlanId;
+  optPlan.selected = true;
+  planSelect.appendChild(optPlan);
+  
+  // Open Checkout
+  openOverlay('#checkoutOverlay');
+});
+
 
 function openCheckout(service, plan) {
   var svc = document.querySelector('#coService'), pln = document.querySelector('#coPlan');
