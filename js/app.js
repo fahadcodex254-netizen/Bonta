@@ -30,7 +30,6 @@ function setTheme(t) {
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', t === 'dark' ? '#0B1120' : '#F8FAFC');
   
-  // Update toggle button labels for accessibility
   var toggles = document.querySelectorAll('#themeToggle,[data-theme-toggle]');
   for(var i=0; i<toggles.length; i++){
       toggles[i].setAttribute('aria-label', t === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
@@ -119,35 +118,18 @@ function initNav() {
 function initPreloader() {
   var p = document.getElementById('preloader');
   var percentEl = document.getElementById('loadPercent');
-  var statusEl = document.getElementById('cyberStatus');
   
   if (!p || !percentEl) { if(p) p.classList.add('hide'); return; }
 
   var progress = 0;
-  var messages = ["Connecting...", "Loading Market Data...", "Securing Connection...", "Almost Ready...", "Welcome to Bonta FX."];
-  var msgIndex = 0;
-  
-  function typeMessage() {
-    if (msgIndex >= messages.length) return;
-    var msg = messages[msgIndex]; var i = 0; statusEl.textContent = "";
-    var typing = setInterval(function() {
-      statusEl.textContent += msg.charAt(i); i++;
-      if (i >= msg.length) {
-        clearInterval(typing); msgIndex++;
-        if (msgIndex < messages.length) setTimeout(typeMessage, 300);
-      }
-    }, 30);
-  }
-  typeMessage();
-
   var counter = setInterval(function() {
-    progress += Math.floor(Math.random() * 8) + 2;
+    progress += Math.floor(Math.random() * 10) + 5;
     if (progress >= 100) {
       progress = 100; clearInterval(counter);
-      setTimeout(function() { p.classList.add('hide'); setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 600); }, 500); 
+      setTimeout(function() { p.classList.add('hide'); setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 600); }, 400); 
     }
     percentEl.textContent = progress;
-  }, 40);
+  }, 30);
 }
 
 function initReveal() {
@@ -725,7 +707,6 @@ function showAdminApp(show) {
 }
 
 function initAdmin() {
-  // Note: The admin button is hidden, but the logic remains in case you want to trigger it
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-admin-open]')) { e.preventDefault(); openOverlay('#adminOverlay'); showAdminApp(sessionStorage.getItem(PFX + 'admin') === '1'); }
     var closeBtn = e.target.closest('[data-admin-close]');
