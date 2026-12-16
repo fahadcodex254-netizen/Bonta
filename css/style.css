@@ -337,6 +337,7 @@ h3{font-size:1.15rem}
 .trust-logos{display:flex;gap:40px;flex-wrap:wrap;align-items:center;opacity:.6}
 .trust-logos span{font-family:var(--font-head);font-weight:700;font-size:1.05rem;transition:.3s}
 .trust-logos span:hover{opacity:1;color:var(--accent)}
+.trust + footer{margin-top:0}
 
 /* 10. CARDS */
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
