@@ -422,12 +422,15 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;margin-top:100px;backgr
 .foot-bottom{border-top:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
 
 /* 19. FLOATING ACTIONS */
-.to-top{position:fixed;right:24px;bottom:calc(96px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:6px;z-index:900;display:grid;place-items:center;cursor:pointer;background:var(--card);border:1px solid var(--line-2);color:var(--accent);opacity:0;visibility:hidden;transition:.3s}
+.to-top{position:fixed;right:24px;bottom:calc(156px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:6px;z-index:900;display:grid;place-items:center;cursor:pointer;background:var(--card);border:1px solid var(--line-2);color:var(--accent);opacity:0;visibility:hidden;transition:.3s}
 .to-top.show{opacity:1;visibility:visible}
 .to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 .wa{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;z-index:900;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 20px -5px rgba(37,211,102,.5);transition:.3s}
 .wa:hover{transform:scale(1.1)}
 .wa svg{width:26px;height:26px;fill:#fff}
+.tg{position:fixed;right:24px;bottom:calc(90px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;z-index:900;display:grid;place-items:center;background:#229ED9;color:#fff;box-shadow:0 10px 20px -5px rgba(34,158,217,.5);transition:.3s}
+.tg:hover{transform:scale(1.1)}
+.tg svg{width:26px;height:26px;fill:#fff}
 
 /* 20. PAGE OVERLAYS & FORMS */
 .page-overlay{position:fixed;inset:0;z-index:1500;background:var(--bg);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(15px);transition:.3s;overscroll-behavior:contain; padding-bottom: env(safe-area-inset-bottom);}
@@ -684,9 +687,11 @@ footer{border-top:1px solid var(--line);padding:60px 0 0;margin-top:100px;backgr
   
   .card { padding: 20px; }
   .btn { font-size: 0.85rem; padding: 12px 20px; }
-  .to-top { width: 40px; height: 40px; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .to-top { width: 40px; height: 40px; right: 16px; bottom: calc(132px + env(safe-area-inset-bottom)); }
   .wa { width: 48px; height: 48px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   .wa svg { width: 22px; height: 22px; }
+  .tg { width: 48px; height: 48px; right: 16px; bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .tg svg { width: 22px; height: 22px; }
   
   .form-card { padding: 20px 16px; }
   .page-inner { padding: 26px 16px 100px; }
